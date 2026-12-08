@@ -1125,7 +1125,7 @@
       ]
     };
 
-    /* Swap `imgSrc` with '/assets/photos/photo1.jpg' etc. when ready */
+    /* Set `path` (or `imgSrc`) to your image file under /assets/photos/ */
     const GALLERY_PHOTOS = [
       {
         title: 'Chittorgarh Fort',
@@ -1250,6 +1250,26 @@
       }).join('');
     }
 
+    function buildGalleryVisual(photo, isLightbox = false) {
+      const src = photo.imgSrc || photo.path;
+      if (!src) return photo.svg || '';
+      const imgClass = isLightbox
+        ? 'w-full h-full object-contain'
+        : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+      return `
+        <div class="relative w-full h-full">
+          <img
+            src="${src}"
+            alt="${photo.title}"
+            loading="lazy"
+            onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) fb.classList.remove('hidden');"
+            class="${imgClass}"
+          />
+          <div class="hidden w-full h-full">${photo.svg || ''}</div>
+        </div>
+      `;
+    }
+
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
       grid.innerHTML = GALLERY_PHOTOS.map((photo, idx) => `
@@ -1259,7 +1279,7 @@
           class="group text-left rounded-2xl overflow-hidden bg-surface border border-borderSubtle hover:border-cosmic/50 transition-all focus:outline-none"
         >
           <div class="aspect-[16/10] w-full bg-void overflow-hidden">
-            ${photo.svg}
+            ${buildGalleryVisual(photo, false)}
           </div>
           <div class="p-4">
             <h3 class="text-sm font-bold text-inkPrimary group-hover:text-cosmic transition-colors">${photo.title}</h3>
@@ -1422,7 +1442,7 @@
     function updateLightbox() {
       const photo = GALLERY_PHOTOS[activeLightboxIdx];
       if (!photo) return;
-      document.getElementById('lightbox-visual').innerHTML = photo.svg;
+      document.getElementById('lightbox-visual').innerHTML = buildGalleryVisual(photo, true);
       document.getElementById('lightbox-title').textContent = photo.title;
       document.getElementById('lightbox-caption').textContent = photo.caption;
       document.getElementById('lightbox-counter').textContent = `${activeLightboxIdx + 1} / ${GALLERY_PHOTOS.length}`;
