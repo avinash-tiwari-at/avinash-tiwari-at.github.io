@@ -334,26 +334,37 @@
     <!-- =================================================================== -->
     <section id="research" class="bg-void py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
           <div>
             <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">02. Research</span>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Active Research Themes</h2>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Active Research Themes</h2>
           </div>
 
-          <!-- Category Filter Pills -->
-          <div id="research-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Research Categories">
-            <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">All</button>
-            <button type="button" data-filter="waveforms-losa" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Waveforms &amp; LOSA</button>
-            <button type="button" data-filter="lvk-pipelines" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">LVK Pipelines</button>
-            <button type="button" data-filter="cosmology-env" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Cosmology &amp; Environments</button>
-          </div>
+          <!-- More Details Link Box (matches Gallery's View All Photos button) -->
+          <a
+            href="research.html"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all w-fit shrink-0"
+          >
+            More Details
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="research-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Research Categories">
+          <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">All</button>
+          <button type="button" data-filter="waveforms-losa" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Waveforms &amp; LOSA</button>
+          <button type="button" data-filter="lvk-pipelines" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">LVK Pipelines</button>
+          <button type="button" data-filter="cosmology-env" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Cosmology &amp; Environments</button>
         </div>
 
         <!-- Research Cards Grid -->
         <div id="research-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
-
+    
     <!-- =================================================================== -->
     <!-- 4. PUBLICATIONS SECTION (Dark Slate Grey #13161b + Search/Filter)   -->
     <!-- =================================================================== -->
