@@ -1,0 +1,717 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Gallery | Avinash Tiwari</title>
+  <meta name="description" content="Full photography archive of Avinash Tiwari — observatories, night skies, campus scenes, and travels." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lightweight EXIF Reader for Automatic GPS / Location & Camera Metadata -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+
+  <!-- Tailwind Configuration (Matches index.html Design Tokens) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            void: '#0d0f12',
+            slateDark: '#13161b',
+            surface: '#1a1e24',
+            surfaceHover: '#222730',
+            borderSubtle: '#2a303a',
+            footerBg: '#090b0e',
+            inkPrimary: '#e6edf3',
+            inkSecondary: '#9aa4b2',
+            inkMuted: '#6e7681',
+            cosmic: '#6cb6ff',
+            silver: '#cbd5e1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS Variables & Subtle Utilities -->
+  <style>
+    :root {
+      --bg-primary: #0d0f12;
+      --bg-secondary: #13161b;
+      --bg-surface: #1a1e24;
+      --bg-surface-hover: #222730;
+      --bg-footer: #090b0e;
+      --border-subtle: #2a303a;
+      --border-nav: #252a33;
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa4b2;
+      --text-muted: #6e7681;
+      --accent-cosmic: #6cb6ff;
+      --accent-silver: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* Translucent Glassmorphism Top Nav */
+    .glass-nav {
+      background-color: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-nav);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a303a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4351;
+    }
+  </style>
+</head>
+
+<body class="bg-void text-inkPrimary font-sans antialiased selection:bg-cosmic/20 selection:text-cosmic overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (Matches index.html)                     -->
+  <!-- ===================================================================== -->
+  <header id="top-nav" class="sticky top-0 z-40 w-full glass-nav transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand / Logo -->
+        <a href="index.html#home" class="flex items-center gap-3 group focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface border border-borderSubtle text-silver font-mono text-xs font-semibold tracking-wider group-hover:border-cosmic/60 group-hover:text-cosmic transition-colors">
+            AT
+          </span>
+          <div class="flex flex-col">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-inkPrimary leading-none">
+              Avinash Tiwari
+            </span>
+            <span class="text-[11px] font-mono text-inkMuted mt-0.5">
+              avinash-tiwari-at.github.io
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="index.html#home" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+          <a href="index.html#about" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+          <a href="index.html#research" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Research</a>
+          <a href="index.html#publications" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+          <a href="index.html#news" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+          <a href="photos.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-medium text-cosmic bg-surface transition-colors">Gallery</a>
+          <a href="index.html#cv" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+          <a href="index.html#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Back to Portfolio & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="index.html"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderSubtle bg-surface/80 text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Home
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-borderSubtle bg-surface text-inkPrimary hover:bg-surfaceHover transition-colors"
+          >
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Drawer (#13161b) -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-borderSubtle bg-slateDark px-4 pt-3 pb-5 shadow-2xl">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+        <a href="index.html#home" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+        <a href="index.html#about" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+        <a href="index.html#research" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Research</a>
+        <a href="index.html#publications" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+        <a href="index.html#news" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+        <a href="photos.html" aria-current="page" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-cosmic bg-surface transition-colors">Gallery</a>
+        <a href="index.html#cv" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+        <a href="index.html#contact" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN PHOTOGRAPHY ARCHIVE                                           -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+    <!-- Hero Banner -->
+    <section class="bg-void py-14 sm:py-20 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">Photography Archive</span>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-inkPrimary">
+              Through the Lens
+            </h1>
+            <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+              A personal collection of frames from observatories, night skies, campus evenings, conferences, and travels. Click any photo to view it full screen or swipe/use arrow keys to browse.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-inkMuted bg-surface border border-borderSubtle px-3.5 py-2 rounded-xl w-fit">
+            Showing <span id="photo-count" class="text-inkPrimary font-semibold">0</span> photos
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="photo-filters" class="flex flex-wrap gap-2 mt-8" role="tablist" aria-label="Filter Photos by Category">
+          <button type="button" data-category="all" class="photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">All</button>
+          <button type="button" data-category="observatories" class="photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Observatories</button>
+          <button type="button" data-category="night-skies" class="photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Night Skies</button>
+          <button type="button" data-category="campus-nature" class="photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Campus &amp; Nature</button>
+          <button type="button" data-category="travels" class="photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Travels &amp; Conferences</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Gallery Grid -->
+    <section class="bg-slateDark py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <p id="photos-empty" class="hidden text-center py-12 text-sm font-mono text-inkMuted">No photos found in this category yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SECONDARY FOOTER NAVIGATION BAR (#090b0e)                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-footerBg border-t border-[#20252d]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <a href="index.html#home" class="text-sm font-bold text-inkPrimary">Avinash Tiwari</a>
+          <p class="text-xs text-inkMuted mt-1 font-mono">
+            &copy; <span id="current-year"></span> &bull; IUCAA, Pune &bull; Photography Gallery
+          </p>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-inkSecondary">
+          <a href="index.html#home" class="hover:text-cosmic transition-colors">Home</a>
+          <a href="index.html#about" class="hover:text-cosmic transition-colors">About</a>
+          <a href="index.html#research" class="hover:text-cosmic transition-colors">Research</a>
+          <a href="index.html#publications" class="hover:text-cosmic transition-colors">Publications</a>
+          <a href="index.html#news" class="hover:text-cosmic transition-colors">News / Press</a>
+          <a href="photos.html" class="text-cosmic">Gallery</a>
+          <a href="index.html#cv" class="hover:text-cosmic transition-colors">CV</a>
+          <a href="index.html#contact" class="hover:text-cosmic transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FULL-SCREEN LIGHTBOX VIEWER (Keyboard & Touch Swipe Enabled)       -->
+  <!-- ===================================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/92 backdrop-blur-md p-4">
+    <button type="button" onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-5 right-5 p-2.5 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="relative w-full max-w-4xl flex items-center justify-center gap-3 sm:gap-5">
+      <button type="button" onclick="stepLightbox(-1)" aria-label="Previous photo" class="p-2.5 sm:p-3 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div id="lightbox-card" class="w-full rounded-2xl overflow-hidden border border-borderSubtle bg-surface shadow-2xl">
+        <div id="lightbox-visual" class="w-full aspect-[16/10] bg-void flex items-center justify-center overflow-hidden"></div>
+        <div class="px-5 py-4 bg-slateDark border-t border-borderSubtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="lightbox-title" class="text-sm sm:text-base font-bold text-inkPrimary"></h2>
+            <p id="lightbox-caption" class="text-xs text-inkSecondary mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-mono text-inkMuted shrink-0">
+            <span id="lightbox-meta"></span>
+            <a id="lightbox-map-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2 py-0.5 rounded-md bg-cosmic/10 border border-cosmic/40 text-cosmic hover:bg-cosmic/20 transition-colors">
+              Map &#8599;
+            </a>
+            <span id="lightbox-counter" class="px-2 py-0.5 rounded-md bg-void border border-borderSubtle text-silver"></span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="stepLightbox(1)" aria-label="Next photo" class="p-2.5 sm:p-3 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. GALLERY JAVASCRIPT                                                 -->
+  <!-- ===================================================================== -->
+  <!-- Jekyll Liquid Data Block: Automatically picks up all images in /assets/photos/ -->
+  <script id="jekyll-photos-data" type="application/json">
+    [
+      {% assign photo_files = site.static_files | where_exp: "file", "file.path contains '/assets/photos/'" %}
+      {% assign first_item = true %}
+      {% for file in photo_files %}
+        {% assign ext = file.extname | downcase %}
+        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' %}
+          {% unless first_item %},{% endunless %}
+          {% assign first_item = false %}
+          {
+            "title": {{ file.basename | replace: '-', ' ' | replace: '_', ' ' | jsonify }},
+            "imgSrc": {{ file.path | relative_url | jsonify }},
+            "path": {{ file.path | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    ]
+  </script>
+
+  <script>
+    /**
+     * FALLBACK SAMPLE PHOTOS (used only when previewed locally without Jekyll
+     * or if /assets/photos/ is currently empty).
+     */
+    const FALLBACK_PHOTOS = [
+      {
+        title: 'IUCAA Kund at Dusk',
+        caption: 'Inter-University Centre for Astronomy and Astrophysics, Pune',
+        location: 'Pune, India',
+        category: 'campus-nature',
+        categoryLabel: 'Campus & Nature',
+        imgSrc: '', // e.g., '/assets/photos/iucaa-kund.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><defs><radialGradient id="p1" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#222a36"/><stop offset="100%" stop-color="#0d0f12"/></radialGradient></defs><rect width="400" height="250" fill="url(#p1)"/><circle cx="200" cy="115" r="52" fill="none" stroke="#6cb6ff" stroke-opacity="0.28" stroke-width="1"/><circle cx="200" cy="115" r="85" fill="none" stroke="#9aa4b2" stroke-opacity="0.14" stroke-width="1"/><path d="M40 210 Q200 165 360 210" fill="none" stroke="#6cb6ff" stroke-opacity="0.35" stroke-width="1.2"/></svg>`
+      },
+      {
+        title: 'GMRT Dish Array Silhouette',
+        caption: 'Giant Metrewave Radio Telescope, Khodad, Maharashtra',
+        location: 'Khodad, India',
+        category: 'observatories',
+        categoryLabel: 'Observatories',
+        imgSrc: '', // e.g., '/assets/photos/gmrt-dusk.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#11151b"/><path d="M150 155 Q200 100 250 155" fill="none" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="2"/><line x1="200" y1="128" x2="200" y2="95" stroke="#6cb6ff" stroke-opacity="0.6" stroke-width="1.5"/><line x1="200" y1="155" x2="200" y2="215" stroke="#9aa4b2" stroke-opacity="0.3" stroke-width="2"/><circle cx="80" cy="60" r="1.2" fill="#e6edf3" opacity="0.6"/><circle cx="310" cy="50" r="1.5" fill="#6cb6ff" opacity="0.7"/><circle cx="270" cy="80" r="1" fill="#e6edf3" opacity="0.5"/></svg>`
+      },
+      {
+        title: 'Western Ghats Star Trails',
+        caption: 'Long-exposure night sky above Sahyadri hills',
+        location: 'Sahyadri, Maharashtra',
+        category: 'night-skies',
+        categoryLabel: 'Night Skies',
+        imgSrc: '', // e.g., '/assets/photos/sahyadri-stars.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#0d0f12"/><circle cx="200" cy="125" r="35" fill="none" stroke="#6cb6ff" stroke-opacity="0.22" stroke-dasharray="14 8"/><circle cx="200" cy="125" r="68" fill="none" stroke="#e6edf3" stroke-opacity="0.16" stroke-dasharray="24 12"/><circle cx="200" cy="125" r="102" fill="none" stroke="#9aa4b2" stroke-opacity="0.12" stroke-dasharray="30 16"/><path d="M0 215 L95 178 L185 202 L290 168 L400 205 L400 250 L0 250 Z" fill="#161a21"/></svg>`
+      },
+      {
+        title: 'Observatory Dome at Midnight',
+        caption: 'IUCAA Girawali Observatory under clear winter skies',
+        location: 'Girawali, Pune',
+        category: 'observatories',
+        categoryLabel: 'Observatories',
+        imgSrc: '', // e.g., '/assets/photos/igo-dome.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#101318"/><path d="M135 190 A65 65 0 0 1 265 190 Z" fill="#1a1e24" stroke="#2a303a" stroke-width="1.5"/><line x1="200" y1="125" x2="225" y2="150" stroke="#6cb6ff" stroke-opacity="0.5" stroke-width="1.5"/><rect x="125" y="190" width="150" height="35" fill="#13161b" stroke="#2a303a"/><circle cx="110" cy="55" r="1.2" fill="#e6edf3" opacity="0.6"/><circle cx="295" cy="70" r="1.4" fill="#6cb6ff" opacity="0.6"/></svg>`
+      },
+      {
+        title: 'Monsoon Clouds Over Pune',
+        caption: 'Atmospheric minimalism from the campus terrace',
+        location: 'Pune, India',
+        category: 'campus-nature',
+        categoryLabel: 'Campus & Nature',
+        imgSrc: '', // e.g., '/assets/photos/pune-monsoon.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><defs><linearGradient id="p5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#181d24"/><stop offset="100%" stop-color="#0d0f12"/></linearGradient></defs><rect width="400" height="250" fill="url(#p5)"/><ellipse cx="160" cy="120" rx="95" ry="28" fill="#222730" opacity="0.7"/><ellipse cx="245" cy="135" rx="85" ry="24" fill="#1a1e24" opacity="0.85"/><line x1="60" y1="195" x2="340" y2="195" stroke="#2a303a" stroke-width="1"/></svg>`
+      },
+      {
+        title: 'Copenhagen Waterfront',
+        caption: 'Evening walk during the NBI Black Hole Mergers workshop',
+        location: 'Copenhagen, Denmark',
+        category: 'travels',
+        categoryLabel: 'Travels & Conferences',
+        imgSrc: '', // e.g., '/assets/photos/copenhagen.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#0f1319"/><rect x="55" y="105" width="42" height="75" fill="#1a1e24" stroke="#2a303a"/><rect x="105" y="88" width="48" height="92" fill="#161b22" stroke="#2a303a"/><rect x="160" y="112" width="40" height="68" fill="#1a1e24" stroke="#2a303a"/><rect x="208" y="95" width="52" height="85" fill="#1c2128" stroke="#2a303a"/><line x1="0" y1="180" x2="400" y2="180" stroke="#6cb6ff" stroke-opacity="0.35"/><line x1="40" y1="198" x2="360" y2="198" stroke="#6cb6ff" stroke-opacity="0.18"/><line x1="80" y1="215" x2="320" y2="215" stroke="#9aa4b2" stroke-opacity="0.12"/></svg>`
+      },
+      {
+        title: 'Hannover Evening Skies',
+        caption: 'After the AEI Colloquium at Max Planck Institute for Gravitational Physics',
+        location: 'Hannover, Germany',
+        category: 'travels',
+        categoryLabel: 'Travels & Conferences',
+        imgSrc: '', // e.g., '/assets/photos/hannover.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><defs><linearGradient id="p7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#131820"/><stop offset="100%" stop-color="#0d0f12"/></linearGradient></defs><rect width="400" height="250" fill="url(#p7)"/><circle cx="310" cy="70" r="24" fill="#6cb6ff" fill-opacity="0.08" stroke="#6cb6ff" stroke-opacity="0.28"/><path d="M0 190 Q120 165 240 185 T400 175 L400 250 L0 250 Z" fill="#14181f"/></svg>`
+      },
+      {
+        title: 'Brahmaputra Sunset',
+        caption: 'Golden hour by the river during M.Sc. years at IIT Guwahati',
+        location: 'Guwahati, India',
+        category: 'campus-nature',
+        categoryLabel: 'Campus & Nature',
+        imgSrc: '', // e.g., '/assets/photos/guwahati.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#101318"/><circle cx="200" cy="145" r="28" fill="#6cb6ff" fill-opacity="0.12"/><path d="M0 150 Q100 132 200 150 T400 148 L400 250 L0 250 Z" fill="#151921"/><line x1="110" y1="175" x2="290" y2="175" stroke="#6cb6ff" stroke-opacity="0.3"/><line x1="145" y1="194" x2="255" y2="194" stroke="#6cb6ff" stroke-opacity="0.18"/></svg>`
+      },
+      {
+        title: 'Milky Way Core',
+        caption: 'Deep-sky exposure away from city lights',
+        location: 'Dark Sky Site',
+        category: 'night-skies',
+        categoryLabel: 'Night Skies',
+        imgSrc: '', // e.g., '/assets/photos/milky-way.jpg'
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#0b0d10"/><path d="M40 230 Q180 125 350 25" stroke="#6cb6ff" stroke-opacity="0.14" stroke-width="46" stroke-linecap="round" fill="none"/><circle cx="120" cy="160" r="1.4" fill="#e6edf3" opacity="0.8"/><circle cx="195" cy="115" r="1.8" fill="#6cb6ff" opacity="0.85"/><circle cx="255" cy="82" r="1.2" fill="#e6edf3" opacity="0.7"/><circle cx="305" cy="55" r="1.5" fill="#cbd5e1" opacity="0.8"/><circle cx="85" cy="70" r="1" fill="#9aa4b2" opacity="0.5"/><circle cx="330" cy="175" r="1.2" fill="#9aa4b2" opacity="0.5"/></svg>`
+      }
+    ];
+
+    /**
+     * Infer category from optional subfolder name (e.g. /assets/photos/observatories/img.jpg)
+     */
+    function inferCategoryFromPath(filePath = '') {
+      const lower = filePath.toLowerCase();
+      if (lower.includes('/observator')) return { category: 'observatories', label: 'Observatories' };
+      if (lower.includes('/night') || lower.includes('/sky') || lower.includes('/astro')) return { category: 'night-skies', label: 'Night Skies' };
+      if (lower.includes('/campus') || lower.includes('/nature')) return { category: 'campus-nature', label: 'Campus & Nature' };
+      if (lower.includes('/travel') || lower.includes('/conf')) return { category: 'travels', label: 'Travels & Conferences' };
+      return { category: 'campus-nature', label: 'Gallery' };
+    }
+
+    /**
+     * Load all images automatically injected by Jekyll, falling back gracefully
+     * if opened outside GitHub Pages / Jekyll.
+     */
+    function loadAllPhotos() {
+      const dataEl = document.getElementById('jekyll-photos-data');
+      if (dataEl) {
+        try {
+          const parsed = JSON.parse(dataEl.textContent.trim());
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((item) => {
+              const cat = inferCategoryFromPath(item.path || item.imgSrc);
+              return {
+                title: item.title || 'Untitled Frame',
+                caption: '',
+                location: '',
+                lat: null,
+                lon: null,
+                category: cat.category,
+                categoryLabel: cat.label,
+                imgSrc: item.imgSrc,
+                exifLoaded: false,
+                svg: ''
+              };
+            });
+          }
+        } catch (err) {
+          // Jekyll Liquid tags were not processed (e.g., local preview) -> use fallback
+        }
+      }
+      return FALLBACK_PHOTOS.map((p) => ({ ...p, lat: null, lon: null, exifLoaded: true }));
+    }
+
+    const ALL_PHOTOS = loadAllPhotos();
+
+    let filteredPhotos = [...ALL_PHOTOS];
+    let activeLightboxIdx = 0;
+
+    /**
+     * Format GPS coordinates cleanly (e.g., 18.559° N, 73.825° E)
+     */
+    function formatCoords(lat, lon) {
+      const latDir = lat >= 0 ? 'N' : 'S';
+      const lonDir = lon >= 0 ? 'E' : 'W';
+      return `${Math.abs(lat).toFixed(3)}° ${latDir}, ${Math.abs(lon).toFixed(3)}° ${lonDir}`;
+    }
+
+    /**
+     * Extract EXIF GPS + date/camera info directly from the image file
+     * and reverse-geocode coordinates into a place name (cached in localStorage).
+     */
+    async function extractPhotoMetadata(photo) {
+      if (!photo || photo.exifLoaded || !photo.imgSrc || typeof window.exifr === 'undefined') return;
+      photo.exifLoaded = true;
+
+      const cacheKey = `photo_exif_v1:${photo.imgSrc}`;
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          Object.assign(photo, JSON.parse(cached));
+          syncPhotoMetadataInDOM(photo);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const exif = await window.exifr.parse(photo.imgSrc, {
+          gps: true,
+          tiff: true,
+          exif: true
+        });
+        if (!exif) return;
+
+        const details = [];
+        if (exif.DateTimeOriginal instanceof Date && !isNaN(exif.DateTimeOriginal)) {
+          details.push(exif.DateTimeOriginal.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }));
+        }
+        if (exif.Model) {
+          details.push(String(exif.Model).trim());
+        }
+
+        if (typeof exif.latitude === 'number' && typeof exif.longitude === 'number') {
+          photo.lat = exif.latitude;
+          photo.lon = exif.longitude;
+          photo.location = formatCoords(exif.latitude, exif.longitude);
+
+          // Reverse-geocode lat/lon to City, Region, Country
+          try {
+            const res = await fetch(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${exif.latitude}&longitude=${exif.longitude}&localityLanguage=en`
+            );
+            if (res.ok) {
+              const geo = await res.json();
+              const placeParts = [geo.city || geo.locality, geo.principalSubdivision, geo.countryName].filter(Boolean);
+              if (placeParts.length) {
+                photo.location = placeParts.slice(0, 2).join(', ');
+              }
+            }
+          } catch (_) {
+            // Keep formatted coordinates if reverse geocoding is unavailable
+          }
+        }
+
+        if (!photo.caption && details.length) {
+          photo.caption = details.join(' • ');
+        }
+
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({
+            location: photo.location,
+            caption: photo.caption,
+            lat: photo.lat,
+            lon: photo.lon
+          }));
+        } catch (_) {}
+
+        syncPhotoMetadataInDOM(photo);
+      } catch (_) {
+        // Silently ignore images without EXIF metadata (e.g., PNGs or stripped JPEGs)
+      }
+    }
+
+    /**
+     * Update card and lightbox DOM nodes once EXIF metadata finishes loading.
+     */
+    function syncPhotoMetadataInDOM(photo) {
+      const idx = filteredPhotos.indexOf(photo);
+      if (idx === -1) return;
+
+      const locEl = document.querySelector(`[data-photo-loc="${idx}"]`);
+      if (locEl && photo.location) locEl.textContent = photo.location;
+
+      const capEl = document.querySelector(`[data-photo-cap="${idx}"]`);
+      if (capEl && photo.caption) capEl.textContent = photo.caption;
+
+      if (!lightboxEl.classList.contains('hidden') && activeLightboxIdx === idx) {
+        updateLightbox();
+      }
+    }
+
+    // Lazy EXIF reader: only inspect images as they scroll into view
+    const exifObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const idx = Number(entry.target.dataset.photoIdx);
+        obs.unobserve(entry.target);
+        if (filteredPhotos[idx]) extractPhotoMetadata(filteredPhotos[idx]);
+      });
+    }, { rootMargin: '120px' });
+
+    function buildVisualMarkup(photo, isLightbox = false) {
+      if (photo.imgSrc) {
+        const cls = isLightbox ? 'w-full h-full object-contain' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+        return `<img src="${photo.imgSrc}" alt="${photo.title}" loading="lazy" class="${cls}" />`;
+      }
+      return photo.svg;
+    }
+
+    function renderPhotos(category = 'all') {
+      const grid = document.getElementById('photos-grid');
+      const empty = document.getElementById('photos-empty');
+      const countEl = document.getElementById('photo-count');
+
+      filteredPhotos = category === 'all'
+        ? [...ALL_PHOTOS]
+        : ALL_PHOTOS.filter(p => p.category === category);
+
+      countEl.textContent = filteredPhotos.length;
+
+      if (!filteredPhotos.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filteredPhotos.map((photo, idx) => `
+        <button
+          type="button"
+          data-photo-idx="${idx}"
+          onclick="openLightbox(${idx})"
+          class="photo-card group text-left rounded-2xl overflow-hidden bg-surface border border-borderSubtle hover:border-cosmic/50 hover:-translate-y-0.5 transition-all focus:outline-none"
+        >
+          <div class="relative aspect-[16/10] w-full bg-void overflow-hidden">
+            ${buildVisualMarkup(photo, false)}
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-mono bg-void/80 border border-borderSubtle text-silver backdrop-blur-sm">
+              ${photo.categoryLabel}
+            </span>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-inkPrimary group-hover:text-cosmic transition-colors truncate">${photo.title}</h2>
+              <span data-photo-loc="${idx}" class="text-[11px] font-mono text-inkMuted shrink-0">${photo.location || ''}</span>
+            </div>
+            <p data-photo-cap="${idx}" class="text-xs text-inkSecondary mt-1 line-clamp-2">${photo.caption || ''}</p>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.photo-card').forEach((card) => exifObserver.observe(card));
+    }
+
+    // Category Filter Listeners
+    document.getElementById('photo-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.photo-filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.photo-filter-btn').forEach(b => {
+        b.className = 'photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors';
+      });
+      btn.className = 'photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors';
+      renderPhotos(btn.dataset.category);
+    });
+
+    // Lightbox Controls
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxCard = document.getElementById('lightbox-card');
+
+    function updateLightbox() {
+      const photo = filteredPhotos[activeLightboxIdx];
+      if (!photo) return;
+      extractPhotoMetadata(photo);
+      document.getElementById('lightbox-visual').innerHTML = buildVisualMarkup(photo, true);
+      document.getElementById('lightbox-title').textContent = photo.title;
+      document.getElementById('lightbox-caption').textContent = photo.caption || '';
+      document.getElementById('lightbox-meta').textContent = photo.location || '';
+      document.getElementById('lightbox-counter').textContent = `${activeLightboxIdx + 1} / ${filteredPhotos.length}`;
+
+      const mapLink = document.getElementById('lightbox-map-link');
+      if (typeof photo.lat === 'number' && typeof photo.lon === 'number') {
+        mapLink.href = `https://www.google.com/maps?q=${photo.lat},${photo.lon}`;
+        mapLink.classList.remove('hidden');
+      } else {
+        mapLink.classList.add('hidden');
+      }
+    }
+
+    function openLightbox(idx) {
+      activeLightboxIdx = idx;
+      updateLightbox();
+      lightboxEl.classList.remove('hidden');
+      lightboxEl.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.add('hidden');
+      lightboxEl.classList.remove('flex');
+    }
+
+    function stepLightbox(delta) {
+      if (!filteredPhotos.length) return;
+      activeLightboxIdx = (activeLightboxIdx + delta + filteredPhotos.length) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (lightboxEl.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // Touch Swipe Support for Lightbox
+    let touchStartX = 0;
+    lightboxCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Initialize
+    window.onload = function () {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderPhotos('all');
+    };
+  </script>
+</body>
+</html>
