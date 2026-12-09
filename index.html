@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avinash Tiwari | Gravitational-Wave Astrophysicist • IUCAA, Pune</title>
+  <meta name="description" content="Academic portfolio of Avinash Tiwari, Gravitational-Wave Astrophysicist and Ph.D. researcher at IUCAA, Pune." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            void: '#0d0f12',
+            slateDark: '#13161b',
+            surface: '#1a1e24',
+            surfaceHover: '#222730',
+            borderSubtle: '#2a303a',
+            footerBg: '#090b0e',
+            inkPrimary: '#e6edf3',
+            inkSecondary: '#9aa4b2',
+            inkMuted: '#6e7681',
+            cosmic: '#6cb6ff',
+            silver: '#cbd5e1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS Variables & Subtle Utilities -->
+  <style>
+    :root {
+      --bg-primary: #0d0f12;
+      --bg-secondary: #13161b;
+      --bg-surface: #1a1e24;
+      --bg-surface-hover: #222730;
+      --bg-footer: #090b0e;
+      --border-subtle: #2a303a;
+      --border-nav: #252a33;
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa4b2;
+      --text-muted: #6e7681;
+      --accent-cosmic: #6cb6ff;
+      --accent-silver: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* Translucent Glassmorphism Top Nav */
+    .glass-nav {
+      background-color: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-nav);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a303a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4351;
+    }
+  </style>
+</head>
+
+<body class="bg-void text-inkPrimary font-sans antialiased selection:bg-cosmic/20 selection:text-cosmic overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header id="top-nav" class="sticky top-0 z-40 w-full glass-nav transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand / Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface border border-borderSubtle text-silver font-mono text-xs font-semibold tracking-wider group-hover:border-cosmic/60 group-hover:text-cosmic transition-colors">
+            AT
+          </span>
+          <div class="flex flex-col">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-inkPrimary leading-none">
+              Avinash Tiwari
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="#home" data-nav-link="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+          <a href="#about" data-nav-link="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+          <a href="#research" data-nav-link="research" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Research</a>
+          <a href="#publications" data-nav-link="publications" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+          <a href="#news" data-nav-link="news" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+          <a href="#gallery" data-nav-link="gallery" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Gallery</a>
+          <a href="#cv" data-nav-link="cv" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+          <a href="#contact" data-nav-link="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Outlined Silver Download CV & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openCvModal()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderSubtle bg-surface/80 text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download CV
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-borderSubtle bg-surface text-inkPrimary hover:bg-surfaceHover transition-colors"
+          >
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Drawer (#13161b) -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-borderSubtle bg-slateDark px-4 pt-3 pb-5 shadow-2xl">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+        <a href="#home" data-nav-link="home" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+        <a href="#about" data-nav-link="about" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+        <a href="#research" data-nav-link="research" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Research</a>
+        <a href="#publications" data-nav-link="publications" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+        <a href="#news" data-nav-link="news" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+        <a href="#gallery" data-nav-link="gallery" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Gallery</a>
+        <a href="#cv" data-nav-link="cv" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+        <a href="#contact" data-nav-link="contact" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+        <div class="pt-3 mt-2 border-t border-borderSubtle">
+          <button
+            type="button"
+            onclick="openCvModal(); closeMobileMenu();"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-borderSubtle bg-surface text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download CV
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO / HOME SECTION (Deep Charcoal #0d0f12 + GW Ripple Canvas)   -->
+    <!-- =================================================================== -->
+    <section id="home" class="relative overflow-hidden bg-void py-20 sm:py-28 lg:py-36 scroll-mt-16 border-b border-borderSubtle/60">
+      <!-- Subtle Gravitational-Wave Ripple & Faint Starfield Canvas -->
+      <canvas id="gw-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col-reverse lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-14">
+          <div class="max-w-2xl space-y-6">
+          <!-- Name & Subtitle -->
+          <div class="space-y-3">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-inkPrimary flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span>Avinash Tiwari</span>
+              <span lang="hi" class="font-hindi text-2xl sm:text-3xl lg:text-4xl font-semibold text-inkSecondary/90 tracking-normal">(अविनाश तिवारी)</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-mono text-cosmic">
+              Gravitational-Wave Astrophysicist &bull; IUCAA, Pune
+            </p>
+          </div>
+
+          <!-- Home Introduction & Research Directions -->
+          <div class="space-y-4 text-base sm:text-lg text-inkSecondary leading-relaxed max-w-2xl">
+            <h2 class="font-display text-lg sm:text-xl font-semibold text-silver tracking-wide pt-1">
+              Welcome <span class="text-inkMuted mx-1.5">|</span> <span lang="hi" class="font-hindi text-cosmic">नमस्ते</span>
+            </h2>
+            <p>
+              I am a Ph.D. student at the Inter-University Centre for Astronomy and Astrophysics (<a href="https://www.iucaa.in/en/" target="_blank" rel="noopener noreferrer" class="text-cosmic hover:underline">IUCAA</a>), Pune, where I work with Prof. <a href="https://shasvath-kapadia.github.io/home/" target="_blank" rel="noopener noreferrer" class="text-cosmic hover:underline">Shasvath J. Kapadia</a> on several aspects of gravitational waves (GWs) emanating from compact binary coalescences (CBCs). Broadly, my research revolves around three main directions:
+            </p>
+            <ul class="space-y-2 text-sm sm:text-base text-inkSecondary">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+                <span>Probing the merger environments of CBCs on a single-event basis.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+                <span>Developing waveform-model-independent tests to characterize the GW signals.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+                <span>Probing the early Universe using GW astronomy and 21-cm cosmology.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#research" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic hover:bg-cosmic/25 transition-all">
+              Explore Research
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#news" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-surface border border-borderSubtle text-silver hover:bg-surfaceHover hover:border-cosmic/50 hover:text-cosmic transition-all">
+              News &amp; Press
+            </a>
+          </div>
+          </div>
+
+          <!-- Circular Profile Picture -->
+          <div class="shrink-0 flex justify-center lg:mt-4">
+            <div class="relative p-1.5 rounded-full bg-gradient-to-br from-cosmic/60 via-borderSubtle to-surface shadow-[0_0_40px_rgba(108,182,255,0.14)]">
+              <div class="w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden border-2 border-void bg-surface">
+                <img
+                  src="../index_pic.png"
+                  alt="Avinash Tiwari"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/1a1e24/6cb6ff?text=AT';"
+                  class="w-full h-full object-cover object-top rounded-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. ABOUT SECTION (Dark Slate Grey #13161b)                          -->
+    <!-- =================================================================== -->
+    <section id="about" class="bg-slateDark py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">01. About</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">About Me</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Personal Bio -->
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-inkSecondary leading-relaxed">
+            <p>
+              I was born and brought up in Baidaura Mashrik, a small village in the district of <a href="https://en.wikipedia.org/wiki/Shravasti" target="_blank" rel="noopener noreferrer" class="text-cosmic hover:underline">Shravasti</a> (<span lang="hi" class="font-hindi text-inkPrimary">श्रावस्ती</span>, the capital of the ancient Indian kingdom of Kosala) in <a href="https://en.wikipedia.org/wiki/Uttar_Pradesh" target="_blank" rel="noopener noreferrer" class="text-cosmic hover:underline">Uttar Pradesh</a>. I completed my early schooling at Jagat Jeet Inter College in my hometown of Ikauna. I then moved to Allahabad (now Prayagraj) for higher studies and earned my undergraduate degree in Physics, Mathematics, and Computer Science from the University of Allahabad. Following this, I pursued my Master&rsquo;s degree in Physics at the Indian Institute of Technology (IIT) Guwahati. Currently, I am pursuing my PhD at IUCAA, focusing on gravitational-wave astronomy.
+            </p>
+            <p>
+              Apart from my research, my day-to-day life includes listening to music, watching and (sometimes) playing cricket, and taking <a href="photos.html" class="text-cosmic hover:underline">photos</a>.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono">
+              <a href="https://orcid.org/0000-0001-7197-8899" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+                ORCID: 0000-0001-7197-8899 &#8599;
+              </a>
+              <a href="https://inspirehep.net/authors/2690075" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+                INSPIRE-HEP &#8599;
+              </a>
+            </div>
+          </div>
+
+          <!-- Collaboration & Technical Toolkit Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-surface border border-borderSubtle p-6 space-y-5">
+            <div>
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider text-inkPrimary mb-2">LVK Collaboration</h3>
+              <p class="text-xs sm:text-sm text-inkSecondary leading-relaxed">
+                Member of the LIGO Scientific Collaboration (LSC) and LIGO-India (LISC) since 2022. Lead developer &amp; maintainer of the LOSA module in <code class="font-mono text-xs text-silver">Bilby_TGR</code>, O4 PE Rota &amp; Rapid Response member, and P&amp;P reviewer.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-borderSubtle space-y-3">
+              <div>
+                <span class="block text-[11px] font-mono text-cosmic mb-2">Programming</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">Python</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">C</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">Mathematica</span>
+                </div>
+              </div>
+              <div>
+                <span class="block text-[11px] font-mono text-cosmic mb-2">Bayesian Inference &amp; Sampling</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">Bilby</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">Bilby_pipe</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">Bilby_TGR</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">gwpopulation</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">emcee</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-void border border-borderSubtle text-inkSecondary">dynesty</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. RESEARCH SECTION (Deep Charcoal #0d0f12 + Filterable Cards)      -->
+    <!-- =================================================================== -->
+    <section id="research" class="bg-void py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">02. Research</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Active Research Themes</h2>
+          </div>
+
+          <!-- More Details Link Box (matches Gallery's View All Photos button) -->
+          <a
+            href="research.html"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all w-fit shrink-0"
+          >
+            More Details
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="research-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Research Categories">
+          <button type="button" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">All</button>
+          <button type="button" data-filter="waveforms-losa" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Waveforms &amp; LOSA</button>
+          <button type="button" data-filter="lvk-pipelines" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">LVK Pipelines</button>
+          <button type="button" data-filter="cosmology-env" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Cosmology &amp; Environments</button>
+        </div>
+
+        <!-- Research Cards Grid -->
+        <div id="research-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PUBLICATIONS SECTION (Dark Slate Grey #13161b + Search/Filter)   -->
+    <!-- =================================================================== -->
+    <section id="publications" class="bg-slateDark py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">03. Publications</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Short-Author Publications</h2>
+            <p class="text-xs sm:text-sm text-inkSecondary mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-inkMuted">&bull;</span>
+              <a href="https://inspirehep.net/authors/2690075" target="_blank" rel="noopener noreferrer" class="font-mono text-cosmic hover:underline inline-flex items-center gap-1">
+                INSPIRE-HEP Profile <span aria-hidden="true">&#8599;</span>
+              </a>
+            </p>
+          </div>
+
+          <!-- Search & Year Filter Controls -->
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <div class="relative flex-1 sm:w-64">
+              <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                id="pub-search"
+                type="text"
+                placeholder="Search title, author, topic, arXiv..."
+                class="w-full pl-10 pr-3.5 py-2 rounded-xl text-xs bg-surface border border-borderSubtle text-inkPrimary placeholder-inkMuted focus:outline-none focus:border-cosmic/60 transition-colors"
+              />
+            </div>
+            <select
+              id="pub-year-filter"
+              aria-label="Filter publications by year"
+              class="px-3.5 py-2 rounded-xl text-xs font-mono bg-surface border border-borderSubtle text-inkSecondary focus:outline-none focus:border-cosmic/60 transition-colors"
+            >
+              <option value="all">All Years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Publications List -->
+        <div id="publications-list" class="space-y-4"></div>
+        <p id="pub-empty" class="hidden text-center py-10 text-sm text-inkMuted font-mono">No publications match your current filter.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. NEWS / PRESS SECTION (Deep Charcoal #0d0f12 + English & Hindi)   -->
+    <!-- =================================================================== -->
+    <section id="news" class="bg-void py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">04. News &amp; Press</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Media Coverage &amp; Science Outreach</h2>
+          </div>
+
+          <!-- Language Filter Pills -->
+          <div id="news-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter News by Language">
+            <button type="button" data-lang="all" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">All</button>
+            <button type="button" data-lang="en" class="news-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">English</button>
+            <button type="button" data-lang="hi" class="news-filter-btn font-hindi px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">हिन्दी / Hindi</button>
+          </div>
+        </div>
+
+        <div class="space-y-10">
+          <!-- English Subsection -->
+          <div id="news-en-block" class="space-y-4">
+            <div class="flex items-center gap-3">
+              <h3 class="font-display text-lg font-bold text-inkPrimary">English</h3>
+              <span class="h-px flex-1 bg-borderSubtle/80"></span>
+              <span class="text-[11px] font-mono text-inkMuted">2 Articles</span>
+            </div>
+            <div id="news-en-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          </div>
+
+          <!-- Hindi Subsection -->
+          <div id="news-hi-block" class="space-y-4">
+            <div class="flex items-center gap-3">
+              <h3 class="font-display text-lg font-bold text-inkPrimary">Hindi <span class="font-hindi text-cosmic font-semibold">(हिन्दी)</span></h3>
+              <span class="h-px flex-1 bg-borderSubtle/80"></span>
+              <span class="text-[11px] font-mono text-inkMuted">1 Article</span>
+            </div>
+            <div id="news-hi-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PHOTOGRAPHY GALLERY SECTION (Dark Slate #13161b + Lightbox)      -->
+    <!-- =================================================================== -->
+    <section id="gallery" class="bg-slateDark py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">05. Gallery</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Photography &amp; Night Skies</h2>
+            <p class="text-sm text-inkSecondary mt-2 max-w-2xl">
+              A few selected frames. Click any frame to preview, or explore the full archive.
+            </p>
+          </div>
+          <a
+            href="photos.html"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all w-fit shrink-0"
+          >
+            View All Photos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 6-Card Dark-Framed Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CV / TIMELINE SECTION (Deep Charcoal #0d0f12)                    -->
+    <!-- =================================================================== -->
+    <section id="cv" class="bg-void py-16 sm:py-24 scroll-mt-16 border-b border-borderSubtle/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">06. Curriculum Vitae</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Academic Timeline</h2>
+          </div>
+          <button
+            type="button"
+            onclick="openCvModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all w-fit"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download Full CV
+          </button>
+        </div>
+
+        <!-- Vertical Academic Timeline -->
+        <div class="relative border-l border-borderSubtle ml-3 space-y-8">
+          <!-- Item 1: Ph.D. -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-cosmic ring-4 ring-void"></span>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 hover:bg-surfaceHover transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-inkPrimary">Ph.D. in Astronomy &amp; Astrophysics <span class="text-xs font-mono font-normal text-cosmic ml-1">(Thesis Submitted)</span></h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-void border border-borderSubtle text-cosmic w-fit">2021 — Present</span>
+              </div>
+              <p class="text-sm font-medium text-silver mb-2.5">Inter-University Centre for Astronomy and Astrophysics (IUCAA), Pune</p>
+              <p class="text-sm text-inkSecondary leading-relaxed">
+                <span class="text-inkPrimary font-medium">Supervisor:</span> Prof. Shasvath J. Kapadia<br />
+                <span class="text-inkPrimary font-medium">Thesis:</span> <em>Prospects for probing dense stellar environments with gravitational waves emanated by accelerated compact binary coalescences.</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: LVK Collaboration Contributions -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-silver/80 ring-4 ring-void"></span>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 hover:bg-surfaceHover transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-inkPrimary">LIGO Scientific Collaboration (LSC) &amp; LIGO-India (LISC)</h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-void border border-borderSubtle text-inkSecondary w-fit">2022 — Present</span>
+              </div>
+              <p class="text-sm font-medium text-silver mb-2.5">LIGO-Virgo-KAGRA (LVK) Collaboration</p>
+              <ul class="text-sm text-inkSecondary leading-relaxed list-disc list-inside space-y-1">
+                <li>Lead developer and maintainer of the open-source LOSA module within <code class="font-mono text-xs text-silver">Bilby_TGR</code>.</li>
+                <li>Member, Parameter Estimation Rota &amp; Rapid Response Teams (LVK O4 Observing Run).</li>
+                <li>Reviewer, LVK internal Presentations and Publications (P&amp;P).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 3: M.Sc. -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-silver/50 ring-4 ring-void"></span>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 hover:bg-surfaceHover transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-inkPrimary">M.Sc. in Physics</h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-void border border-borderSubtle text-inkSecondary w-fit">2019 — 2021</span>
+              </div>
+              <p class="text-sm font-medium text-silver mb-2.5">Indian Institute of Technology Guwahati, Guwahati</p>
+              <p class="text-sm text-inkSecondary leading-relaxed">
+                <span class="text-inkPrimary font-medium">Dissertation:</span> <em>Large Scale Structure Formations and Their Imprints on CMB.</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4: B.Sc. -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-borderSubtle ring-4 ring-void"></span>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 hover:bg-surfaceHover transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-inkPrimary">B.Sc. in Physics, Mathematics, &amp; Computer Science</h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-void border border-borderSubtle text-inkSecondary w-fit">2016 — 2019</span>
+              </div>
+              <p class="text-sm font-medium text-silver">University of Allahabad, Prayagraj</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards, Competitive Exams, Teaching, Mentoring & Refereeing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+          <!-- Left Column: Awards & Honors + Other Competitive Exams -->
+          <div class="space-y-6">
+            <!-- Awards & Honors -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-4">
+              <h3 class="font-display text-base font-bold text-inkPrimary flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-cosmic"></span>
+                Awards &amp; Honors
+              </h3>
+              <ul class="space-y-3 text-sm text-inkSecondary">
+                <li class="pb-3 border-b border-borderSubtle/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-inkPrimary">CSIR Junior Research Fellowship (JRF)</span>
+                    <span class="text-xs font-mono text-cosmic">2020</span>
+                  </div>
+                  <p class="text-xs mt-1">Council of Scientific and Industrial Research, Govt. of India — All India Rank (AIR) 89 in Physical Sciences.</p>
+                </li>
+                <li>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-inkPrimary">Institute Merit-cum-Means Scholarship</span>
+                    <span class="text-xs font-mono text-inkMuted">2019 — 2021</span>
+                  </div>
+                  <p class="text-xs mt-1">Awarded by IIT Guwahati for academic excellence.</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Other Competitive Exams -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-4">
+              <h3 class="font-display text-base font-bold text-inkPrimary flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-cosmic"></span>
+                Other Competitive Exams
+              </h3>
+              <ul class="space-y-2.5 text-sm text-inkSecondary">
+                <li class="flex items-center justify-between gap-2 pb-2.5 border-b border-borderSubtle/70">
+                  <span class="font-semibold text-inkPrimary">JAM Physics <span class="text-xs font-mono font-normal text-inkMuted ml-1">(2019)</span></span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-void border border-borderSubtle text-cosmic">AIR 236</span>
+                </li>
+                <li class="flex items-center justify-between gap-2 pb-2.5 border-b border-borderSubtle/70">
+                  <span class="font-semibold text-inkPrimary">GATE Physics <span class="text-xs font-mono font-normal text-inkMuted ml-1">(2021)</span></span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-void border border-borderSubtle text-cosmic">AIR 209</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-inkPrimary">BHU PET Physics <span class="text-xs font-mono font-normal text-inkMuted ml-1">(2021)</span></span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-void border border-borderSubtle text-cosmic">AIR 8</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Teaching, Mentoring & Academic Service -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-4">
+            <h3 class="font-display text-base font-bold text-inkPrimary flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-cosmic"></span>
+              Teaching, Mentoring &amp; Service
+            </h3>
+            <div class="space-y-3 text-sm text-inkSecondary">
+              <div class="pb-3 border-b border-borderSubtle/70">
+                <span class="block text-xs font-mono text-cosmic mb-1">Courses Tutored (IUCAA)</span>
+                <p class="text-xs leading-relaxed">PHY-IC481 — General Relativity &bull; PHY-IE485 — Elective Course: Cosmology</p>
+              </div>
+              <div class="pb-3 border-b border-borderSubtle/70">
+                <span class="block text-xs font-mono text-cosmic mb-1">Mentoring</span>
+                <p class="text-xs leading-relaxed">Sudhir Gholap (Ph.D. student, IUCAA) &bull; Mohd Asim Ansari (Ph.D. student, IUCAA)</p>
+              </div>
+              <div>
+                <span class="block text-xs font-mono text-cosmic mb-1">Journal Referee</span>
+                <p class="text-xs leading-relaxed">Monthly Notices of the Royal Astronomical Society (MNRAS)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conferences, Workshops, Colloquia & Talks (Interactive Tabs) -->
+        <div class="mt-8 rounded-2xl bg-surface border border-borderSubtle p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-borderSubtle">
+            <h3 class="font-display text-base sm:text-lg font-bold text-inkPrimary">Conferences, Colloquia &amp; Seminars</h3>
+            <div id="talks-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Talks and Conferences">
+              <button type="button" data-talk-tab="conferences" class="talk-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors">Conferences &amp; Colloquia (9)</button>
+              <button type="button" data-talk-tab="seminars" class="talk-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors">Seminars &amp; Talks (5)</button>
+            </div>
+          </div>
+          <div id="talks-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. CONTACT SECTION (Dark Slate #13161b)                             -->
+    <!-- =================================================================== -->
+    <section id="contact" class="bg-slateDark py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">07. Contact</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-inkPrimary mt-1">Get in Touch</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Contact Info Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-4 h-full">
+              <div>
+                <h3 class="text-base font-bold text-inkPrimary">Direct Contact &amp; Office</h3>
+                <p class="text-sm text-inkSecondary mt-1.5 leading-relaxed">
+                  Open to research collaborations, seminar invitations, and discussions on gravitational-wave astrophysics.
+                </p>
+              </div>
+
+              <!-- One-click Copy Institutional Email Box -->
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-void border border-borderSubtle">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-mono text-inkMuted">Institutional Email</span>
+                  <span id="email-text" class="block text-sm font-mono text-inkPrimary truncate">avinash.tiwari@iucaa.in</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyText(document.getElementById('email-text').textContent.trim(), 'Institutional email copied')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- One-click Copy Personal Email Box -->
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-void border border-borderSubtle">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-mono text-inkMuted">Personal Email</span>
+                  <span id="personal-email-text" class="block text-sm font-mono text-inkPrimary truncate">itsmeavinasht@gmail.com</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyText(document.getElementById('personal-email-text').textContent.trim(), 'Personal email copied')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Affiliation Details -->
+              <div class="pt-2 space-y-2.5 text-xs font-mono text-inkSecondary">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cosmic shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Inter-University Centre for Astronomy and Astrophysics (IUCAA), Ganeshkhind, Pune 411007, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validated Contact Form (Web3Forms) -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-4">
+              <!-- Web3Forms Access Key & Spam Honeypot -->
+              <input type="hidden" name="access_key" value="ea1a58e2-1307-4b4c-810d-ebaf8d709843" />
+              <input type="hidden" name="from_name" value="Avinash Tiwari Portfolio" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold text-inkSecondary mb-1.5">Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-void border border-borderSubtle text-inkPrimary placeholder-inkMuted focus:outline-none focus:border-cosmic/60 transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold text-inkSecondary mb-1.5">Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="you@institution.edu" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-void border border-borderSubtle text-inkPrimary placeholder-inkMuted focus:outline-none focus:border-cosmic/60 transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-subject" class="block text-xs font-semibold text-inkSecondary mb-1.5">Subject</label>
+                <input id="contact-subject" name="subject" type="text" required placeholder="Collaboration / Talk / Inquiry" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-void border border-borderSubtle text-inkPrimary placeholder-inkMuted focus:outline-none focus:border-cosmic/60 transition-colors" />
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold text-inkSecondary mb-1.5">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-void border border-borderSubtle text-inkPrimary placeholder-inkMuted focus:outline-none focus:border-cosmic/60 transition-colors resize-none"></textarea>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <p id="form-error" class="text-xs text-rose-400 hidden"></p>
+                <button id="contact-submit-btn" type="submit" class="ml-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic hover:bg-cosmic/25 transition-all active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed">
+                  <span id="contact-submit-text">Send Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECONDARY FOOTER NAVIGATION BAR (#090b0e)                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-footerBg border-t border-[#20252d]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand & Copyright -->
+        <div class="text-center md:text-left">
+          <a href="#home" class="text-sm font-bold text-inkPrimary">Avinash Tiwari</a>
+          <p class="text-xs text-inkMuted mt-1 font-mono">
+            &copy; <span id="current-year"></span> &bull; IUCAA, Pune &bull; GitHub Pages
+          </p>
+        </div>
+
+        <!-- Horizontal Section Navigation -->
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-inkSecondary">
+          <a href="#home" class="hover:text-cosmic transition-colors">Home</a>
+          <a href="#about" class="hover:text-cosmic transition-colors">About</a>
+          <a href="#research" class="hover:text-cosmic transition-colors">Research</a>
+          <a href="#publications" class="hover:text-cosmic transition-colors">Publications</a>
+          <a href="#news" class="hover:text-cosmic transition-colors">News / Press</a>
+          <a href="#gallery" class="hover:text-cosmic transition-colors">Gallery</a>
+          <a href="#cv" class="hover:text-cosmic transition-colors">CV</a>
+          <a href="#contact" class="hover:text-cosmic transition-colors">Contact</a>
+        </nav>
+
+        <!-- Academic & Social Icon Links -->
+        <div class="flex items-center gap-3 text-inkSecondary">
+          <!-- GitHub -->
+          <a href="https://github.com/avi-tiw" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="p-2 rounded-lg hover:bg-surface hover:text-inkPrimary transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" /></svg>
+          </a>
+          <!-- Google Scholar -->
+          <a href="https://scholar.google.com/citations?user=Ip9C7hoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar" class="p-2 rounded-lg hover:bg-surface hover:text-cosmic transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 110-14 7 7 0 010 14zm0-24L0 9.5l4.838 3.94A8 8 0 0112 9a8 8 0 017.162 4.44L24 9.5z"/></svg>
+          </a>
+          <!-- INSPIRE-HEP -->
+          <a href="https://inspirehep.net/authors/2690075" target="_blank" rel="noopener noreferrer" aria-label="INSPIRE-HEP" title="INSPIRE-HEP" class="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold hover:bg-surface hover:text-cosmic transition-colors">
+            INSPIRE
+          </a>
+          <!-- ORCID -->
+          <a href="https://orcid.org/0000-0001-7197-8899" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID: 0000-0001-7197-8899" class="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold hover:bg-surface hover:text-cosmic transition-colors">
+            iD
+          </a>
+          <!-- Email -->
+          <a href="mailto:itsmeavinasht@gmail.com" aria-label="Email" title="Email" class="p-2 rounded-lg hover:bg-surface hover:text-cosmic transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ABSTRACT / CV MODAL                                                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl rounded-2xl border border-borderSubtle bg-surface shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <h3 id="modal-title" class="text-sm sm:text-base font-bold text-inkPrimary pr-4">Modal Title</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-inkSecondary hover:bg-surfaceHover hover:text-inkPrimary transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="px-6 py-5 max-h-[70vh] overflow-y-auto text-sm text-inkSecondary space-y-4 leading-relaxed"></div>
+      <div class="px-6 py-3.5 border-t border-borderSubtle bg-slateDark flex justify-end">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:bg-surfaceHover transition-colors">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN GALLERY LIGHTBOX VIEWER                                   -->
+  <!-- ===================================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <button type="button" onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-5 right-5 p-2.5 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="relative w-full max-w-4xl flex items-center justify-center gap-3 sm:gap-5">
+      <button type="button" onclick="stepLightbox(-1)" aria-label="Previous photo" class="p-2.5 sm:p-3 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div class="w-full rounded-2xl overflow-hidden border border-borderSubtle bg-surface shadow-2xl">
+        <div id="lightbox-visual" class="w-full aspect-[16/10] bg-void flex items-center justify-center"></div>
+        <div class="px-5 py-4 bg-slateDark border-t border-borderSubtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <div>
+            <h4 id="lightbox-title" class="text-sm font-bold text-inkPrimary"></h4>
+            <p id="lightbox-caption" class="text-xs text-inkSecondary mt-0.5"></p>
+          </div>
+          <span id="lightbox-counter" class="text-xs font-mono text-inkMuted"></span>
+        </div>
+      </div>
+
+      <button type="button" onclick="stepLightbox(1)" aria-label="Next photo" class="p-2.5 sm:p-3 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DARK TOAST NOTIFICATION                                               -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-cosmic/40 text-inkPrimary text-xs font-semibold shadow-2xl">
+    <svg class="w-4 h-4 text-cosmic shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+     * 1. EDITABLE CONTENT ARRAYS (Research, Publications, Gallery)
+     * ===================================================================== */
+    const RESEARCH_ITEMS = [
+      {
+        title: 'Line-of-Sight Acceleration (LOSA) Pipeline in Bilby_TGR',
+        category: 'lvk-pipelines',
+        categoryLabel: 'LVK Pipelines',
+        summary: 'End-to-end Bayesian parameter estimation pipeline within Bilby_TGR to search for constant and time-varying line-of-sight acceleration in LVK compact binary mergers.',
+        tags: ['Bilby_TGR', 'Bayesian PE', 'LOSA']
+      },
+      {
+        title: 'Eccentricity Evolution Consistency Test (EECT)',
+        category: 'waveforms-losa',
+        categoryLabel: 'Waveforms & LOSA',
+        summary: 'A model-independent consistency test leveraging the frequency evolution of orbital eccentricity to distinguish true eccentric GW signals from their GR and beyond-GR mimickers.',
+        tags: ['Eccentricity', 'GW200105', 'Waveforms']
+      },
+      {
+        title: 'Periodic LOSV Modulations & Circum-CBC Exoplanets',
+        category: 'waveforms-losa',
+        categoryLabel: 'Waveforms & LOSA',
+        summary: 'Investigating periodic line-of-sight velocity (LOSV) Doppler modulations in GW signals to probe third-body companions and circum-binary exoplanets.',
+        tags: ['LOSV', 'Third Bodies', 'A+ / 3G / LISA / DECIGO']
+      },
+      {
+        title: 'Probing Dense Stellar Environments & Dark Matter Spikes',
+        category: 'waveforms-losa',
+        categoryLabel: 'Waveforms & LOSA',
+        summary: 'Profiling the merger environments (e.g., globular clusters, SMBHs, NSCs, and dark matter density spikes), on a single-event basis, using the GW phase modulations induced by the kinematics of the centre-of-mass of a CBC.',
+        tags: ['Globular Clusters', 'Dark Matter', 'A+ / 3G / LISA / DECIGO']
+      },
+      {
+        title: 'Coalescence Forensics: Weighing the Hosts of Hierarchical BBH Mergers',
+        category: 'cosmology-env',
+        categoryLabel: 'Cosmology & Environments',
+        summary: 'A Bayesian framework to infer the mass of clusters that host hierarchical BBH mergers detected with GWs on a single-event basis using the requirement that a second-generation (2G) remnant be retained and subsequently undergo a dynamical encounter to form a new binary.',
+        tags: ['Globular Clusters', 'Hierarchical Mergers', 'LVK']
+      },
+      {
+        title: 'GW–21-cm Global Signal Cosmology',
+        category: 'cosmology-env',
+        categoryLabel: 'Cosmology & Environments',
+        summary: 'Exploring multi-messenger cosmological synergies between GW observations of a population of BBH mergers and the redshifted 21-cm global signal from Cosmic Dawn.',
+        tags: ['21-cm Cosmology', '3G', 'Hierarchical Inference']
+      }
+    ];
+
+    const PUBLICATIONS = [
+      {
+        title: 'Line-of-Sight Acceleration-driven waveform corrections for unequal-mass compact binary coalescences',
+        authors: ['Mohd Asim Ansari', 'Avinash Tiwari', 'Sajad A. Bhat', 'Aditya Vijaykumar', 'Shasvath J. Kapadia'],
+        journal: 'arXiv preprint (2026)',
+        year: '2026',
+        arxiv: '2610.08492',
+        tags: ['LOSA', 'Higher Modes', 'Unequal-Mass CBC'],
+        abstract: 'We derive and implement line-of-sight acceleration (LOSA) phase corrections for unequal-mass compact binary coalescences including higher-order harmonics, and resolve inconsistencies in existing higher-mode LOSA waveform models.',
+        bibtex: `@article{Ansari:2026unequal,\n  author = {Ansari, Mohd Asim and Tiwari, Avinash and Bhat, Sajad A. and Vijaykumar, Aditya and Kapadia, Shasvath J.},\n  title = {{Line-of-Sight Acceleration-driven waveform corrections for unequal-mass compact binary coalescences}},\n  year = {2026},\n  eprint = {2610.08492},\n  archivePrefix = {arXiv},\n  primaryClass = {gr-qc}\n}`
+      },
+      {
+        title: 'Line-of-sight Acceleration Driven Effects in Eccentric Compact Binary Coalescences',
+        authors: ['Mohd Asim Ansari', 'Avinash Tiwari', 'Sajad A. Bhat', 'Sreejith Nair', 'Shasvath J. Kapadia'],
+        journal: 'arXiv preprint (2026)',
+        year: '2026',
+        arxiv: '2610.08459',
+        tags: ['LOSA', 'Eccentricity', 'Waveforms'],
+        abstract: 'We incorporate line-of-sight acceleration (LOSA) phase corrections into eccentric gravitational waveform models, analyze the degeneracy and coupling between orbital eccentricity and LOSA, and demonstrate unbiased joint parameter recovery.',
+        bibtex: `@article{Ansari:2026eccentric,\n  author = {Ansari, Mohd Asim and Tiwari, Avinash and Bhat, Sajad A. and Nair, Sreejith and Kapadia, Shasvath J.},\n  title = {{Line-of-sight Acceleration Driven Effects in Eccentric Compact Binary Coalescences}},\n  year = {2026},\n  eprint = {2610.08459},\n  archivePrefix = {arXiv},\n  primaryClass = {gr-qc}\n}`
+      },
+      {
+        title: 'Identifying and characterizing extragalactic circum-CBC exoplanets with future gravitational-wave detectors',
+        authors: ['Avinash Tiwari', 'Aditya Vijaykumar', 'Shasvath J. Kapadia', 'Sourav Chatterjee'],
+        journal: 'arXiv preprint (2026)',
+        year: '2026',
+        arxiv: '2607.09658',
+        tags: ['Exoplanets', 'LOSV', 'Einstein Telescope / DECIGO'],
+        abstract: 'We investigate the detectability and characterization of extragalactic circumbinary exoplanets orbiting compact binary coalescences using periodic gravitational-wave Doppler modulations in future detectors such as the Einstein Telescope and DECIGO.',
+        bibtex: `@article{Tiwari:2026exoplanets,\n  author = {Tiwari, Avinash and Vijaykumar, Aditya and Kapadia, Shasvath J. and Chatterjee, Sourav},\n  title = {{Identifying and characterizing extragalactic circum-CBC exoplanets with future gravitational-wave detectors}},\n  year = {2026},\n  eprint = {2607.09658},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Periodic line-of-sight velocity-driven modulations to gravitational waves emitted by compact binaries in Keplerian outer orbits',
+        authors: ['Avinash Tiwari', 'Shasvath J. Kapadia', 'Aditya Vijaykumar', 'Sourav Chatterjee'],
+        journal: 'arXiv preprint (2026)',
+        year: '2026',
+        arxiv: '2607.09644',
+        tags: ['LOSV', 'Keplerian Orbits', 'Waveforms'],
+        abstract: 'We derive gravitational waveforms incorporating periodic line-of-sight velocity (LOSV) modulations for compact binaries moving in outer Keplerian orbits around a third body, showing significantly tighter parameter constraints than constant-acceleration approximations.',
+        bibtex: `@article{Tiwari:2026keplerian,\n  author = {Tiwari, Avinash and Kapadia, Shasvath J. and Vijaykumar, Aditya and Chatterjee, Sourav},\n  title = {{Periodic line-of-sight velocity-driven modulations to gravitational waves emitted by compact binaries in Keplerian outer orbits}},\n  year = {2026},\n  eprint = {2607.09644},\n  archivePrefix = {arXiv},\n  primaryClass = {gr-qc}\n}`
+      },
+      {
+        title: 'Gravitational Wave Informed Inference of 21-cm Global Signal Parameters',
+        authors: ['Avinash Tiwari', 'Sajad A. Bhat', 'Tirthankar Roy Choudhury', 'Susmita Adhikari', 'Mukesh Kumar Singh', 'Shasvath J. Kapadia'],
+        journal: 'Mon. Not. R. Astron. Soc. (2026)',
+        year: '2026',
+        arxiv: '2602.07631',
+        tags: ['21-cm Cosmology', 'Cosmic Dawn', 'Multi-Messenger'],
+        abstract: 'We explore how high-redshift gravitational-wave observations of compact binary mergers can inform and tighten Bayesian inference of global 21-cm signal parameters probing the formation of the first stars and galaxies during Cosmic Dawn.',
+        bibtex: `@article{Tiwari:202621cm,\n  author = {Tiwari, Avinash and Bhat, Sajad A. and Choudhury, Tirthankar Roy and Adhikari, Susmita and Singh, Mukesh Kumar and Kapadia, Shasvath J.},\n  title = {{Gravitational Wave Informed Inference of 21-cm Global Signal Parameters}},\n  journal = {Mon. Not. R. Astron. Soc.},\n  year = {2026},\n  doi = {10.1093/mnras/stag923},\n  eprint = {2602.07631},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.CO}\n}`
+      },
+      {
+        title: 'Coalescence Forensics: Weighing the Hosts of Hierarchical Binary Black Hole Mergers',
+        authors: ['Avinash Tiwari', 'Shasvath J. Kapadia'],
+        journal: 'arXiv preprint (2026)',
+        year: '2026',
+        arxiv: '2602.05645',
+        tags: ['Hierarchical Mergers', 'Host Environments', 'BBH'],
+        abstract: 'We develop a forensic framework leveraging gravitational-wave observations of hierarchical binary black hole mergers to constrain the escape velocities and masses of their dense host stellar environments.',
+        bibtex: `@article{Tiwari:2026forensics,\n  author = {Tiwari, Avinash and Kapadia, Shasvath J.},\n  title = {{Coalescence Forensics: Weighing the Hosts of Hierarchical Binary Black Hole Mergers}},\n  year = {2026},\n  eprint = {2602.05645},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Pipeline to search for signatures of line-of-sight acceleration in gravitational wave signals produced by compact binary coalescences',
+        authors: ['Avinash Tiwari', 'Aditya Vijaykumar', 'Shasvath J. Kapadia', 'Shrobana Ghosh', 'Alex B. Nielsen'],
+        journal: 'Phys. Rev. D 113, 104072 (2026)',
+        year: '2026',
+        arxiv: '2506.22272',
+        tags: ['LOSA', 'Bilby_TGR', 'LVK Pipeline'],
+        abstract: 'We present a dedicated Bayesian inference pipeline built within Bilby_TGR to search for line-of-sight acceleration (LOSA) signatures in gravitational-wave signals from compact binary coalescences. We validate the pipeline on simulated accelerated binaries and demonstrate its sensitivity to mergers occurring in dense astrophysical environments.',
+        bibtex: `@article{Tiwari:2026losa,\n  author = {Tiwari, Avinash and Vijaykumar, Aditya and Kapadia, Shasvath J. and Ghosh, Shrobana and Nielsen, Alex B.},\n  title = {{Pipeline to search for signatures of line-of-sight acceleration in gravitational wave signals produced by compact binary coalescences}},\n  journal = {Phys. Rev. D},\n  volume = {113},\n  pages = {104072},\n  year = {2026},\n  doi = {10.1103/qtw8-3g56},\n  eprint = {2506.22272},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Testing the nature of GW200105 by probing the frequency evolution of eccentricity',
+        authors: ['Avinash Tiwari', 'Sajad A. Bhat', 'Md Arif Shaikh', 'Shasvath J. Kapadia'],
+        journal: 'Astrophys. J. 995, 48 (2025)',
+        year: '2025',
+        arxiv: '2509.26152',
+        tags: ['GW200105', 'Eccentricity', 'NSBH'],
+        abstract: 'Motivated by recent evidence of orbital eccentricity in the neutron star–black hole merger GW200105, we apply the frequency-evolution consistency test to assess whether the signal is consistent with a vacuum eccentric inspiral in General Relativity.',
+        bibtex: `@article{Tiwari:2025gw200105,\n  author = {Tiwari, Avinash and Bhat, Sajad A. and Shaikh, Md Arif and Kapadia, Shasvath J.},\n  title = {{Testing the nature of GW200105 by probing the frequency evolution of eccentricity}},\n  journal = {Astrophys. J.},\n  volume = {995},\n  pages = {48},\n  year = {2025},\n  doi = {10.3847/1538-4357/ae1d74},\n  eprint = {2509.26152},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Eccentricity evolution consistency test to distinguish eccentric gravitational-wave signals from eccentricity mimickers',
+        authors: ['Sajad A. Bhat', 'Avinash Tiwari', 'Md Arif Shaikh', 'Shasvath J. Kapadia'],
+        journal: 'Phys. Rev. D 112, 124004 (2025)',
+        year: '2025',
+        arxiv: '2508.14850',
+        tags: ['Eccentricity', 'EECT', 'Waveforms'],
+        abstract: 'Orbital eccentricity decays predictably with gravitational-wave frequency in General Relativity. We introduce the Eccentricity Evolution Consistency Test (EECT), which checks whether the inferred eccentricity across inspiral frequency bands follows GR evolution, separating genuinely eccentric binaries from environmental or beyond-GR mimickers.',
+        bibtex: `@article{Bhat:2025eect,\n  author = {Bhat, Sajad A. and Tiwari, Avinash and Shaikh, Md Arif and Kapadia, Shasvath J.},\n  title = {{Eccentricity evolution consistency test to distinguish eccentric gravitational-wave signals from eccentricity mimickers}},\n  journal = {Phys. Rev. D},\n  volume = {112},\n  pages = {124004},\n  year = {2025},\n  doi = {10.1103/rstg-6n6y},\n  eprint = {2508.14850},\n  archivePrefix = {arXiv},\n  primaryClass = {gr-qc}\n}`
+      },
+      {
+        title: 'Profiling Dark Matter Spikes with Gravitational Waves from Accelerated Binaries',
+        authors: ['Avinash Tiwari', 'Prolay Chanda', 'Shasvath J. Kapadia', 'Susmita Adhikari', 'Aditya Vijaykumar', 'Basudeb Dasgupta'],
+        journal: 'arXiv preprint (2025)',
+        year: '2025',
+        arxiv: '2508.03803',
+        tags: ['Dark Matter Spikes', 'LOSA', 'Environments'],
+        abstract: 'We demonstrate that line-of-sight accelerations imprinted on gravitational waves from merging binaries near black holes provide a clean, particle-physics-independent diagnostic of surrounding dark matter density spikes.',
+        bibtex: `@article{Tiwari:2025dmspikes,\n  author = {Tiwari, Avinash and Chanda, Prolay and Kapadia, Shasvath J. and Adhikari, Susmita and Vijaykumar, Aditya and Dasgupta, Basudeb},\n  title = {{Profiling Dark Matter Spikes with Gravitational Waves from Accelerated Binaries}},\n  year = {2025},\n  eprint = {2508.03803},\n  archivePrefix = {arXiv},\n  primaryClass = {hep-ph}\n}`
+      },
+      {
+        title: 'Profiling stellar environments of gravitational wave sources',
+        authors: ['Avinash Tiwari', 'Aditya Vijaykumar', 'Shasvath J. Kapadia', 'Sourav Chatterjee', 'Giacomo Fragione'],
+        journal: 'Phys. Rev. D 112, 084034 (2025)',
+        year: '2025',
+        arxiv: '2407.15117',
+        tags: ['Environments', 'Dense Clusters', 'Inference'],
+        abstract: 'We develop a unified framework to profile the host stellar environments of gravitational-wave sources by mapping measurable line-of-sight acceleration signatures onto physical properties of globular clusters, nuclear star clusters, and active galactic nuclei.',
+        bibtex: `@article{Tiwari:2025profiling,\n  author = {Tiwari, Avinash and Vijaykumar, Aditya and Kapadia, Shasvath J. and Chatterjee, Sourav and Fragione, Giacomo},\n  title = {{Profiling stellar environments of gravitational wave sources}},\n  journal = {Phys. Rev. D},\n  volume = {112},\n  pages = {084034},\n  year = {2025},\n  doi = {10.1103/gspl-m478},\n  eprint = {2407.15117},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Accelerated binary black holes in globular clusters: forecasts and detectability in the era of space-based gravitational-wave detectors',
+        authors: ['Avinash Tiwari', 'Aditya Vijaykumar', 'Shasvath J. Kapadia', 'Giacomo Fragione', 'Sourav Chatterjee'],
+        journal: 'Mon. Not. R. Astron. Soc. 527, 8586 (2024)',
+        year: '2024',
+        arxiv: '2307.00930',
+        tags: ['Globular Clusters', 'LISA / DECIGO', 'Forecasting'],
+        abstract: 'Using Cluster Monte Carlo (CMC) simulations of dense star clusters, we forecast the distribution and detectability of line-of-sight accelerations in merging binary black holes observed by future space-based gravitational-wave detectors such as LISA and DECIGO.',
+        bibtex: `@article{Tiwari:2024gc,\n  author = {Tiwari, Avinash and Vijaykumar, Aditya and Kapadia, Shasvath J. and Fragione, Giacomo and Chatterjee, Sourav},\n  title = {{Accelerated binary black holes in globular clusters: forecasts and detectability in the era of space-based gravitational-wave detectors}},\n  journal = {Mon. Not. Roy. Astron. Soc.},\n  volume = {527},\n  pages = {8586--8597},\n  year = {2024},\n  doi = {10.1093/mnras/stad3749},\n  eprint = {2307.00930},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}`
+      },
+      {
+        title: 'Waltzing Binaries: Probing the Line-of-sight Acceleration of Merging Compact Objects with Gravitational Waves',
+        authors: ['Aditya Vijaykumar', 'Avinash Tiwari', 'Shasvath J. Kapadia', 'K. G. Arun', 'Parameswaran Ajith'],
+        journal: 'Astrophys. J. 954, 105 (2023)',
+        year: '2023',
+        arxiv: '2302.09651',
+        tags: ['Waltzing Binaries', 'LOSA', 'Waveforms'],
+        abstract: 'Compact binaries merging in the gravitational potential of a third body experience a line-of-sight acceleration that imparts a distinct low-frequency phase shift to their gravitational waveform. We derive the waveform modification and quantify its measurability across current and next-generation detectors.',
+        bibtex: `@article{Vijaykumar:2023waltzing,\n  author = {Vijaykumar, Aditya and Tiwari, Avinash and Kapadia, Shasvath J. and Arun, K. G. and Ajith, Parameswaran},\n  title = {{Waltzing Binaries: Probing the Line-of-sight Acceleration of Merging Compact Objects with Gravitational Waves}},\n  journal = {Astrophys. J.},\n  volume = {954},\n  pages = {105},\n  year = {2023},\n  doi = {10.3847/1538-4357/acd77d},\n  eprint = {2302.09651},\n  archivePrefix = {arXiv},\n  primaryClass = {gr-qc}\n}`
+      }
+    ];
+
+    const NEWS_ENGLISH = [
+      {
+        title: 'Beyond the galaxy: finding exoplanets with gravitational waves',
+        outlet: 'Astrobites',
+        date: 'Jul 22, 2026',
+        author: 'by Viviana Cáceres',
+        summary: 'Feature on arXiv:2607.09658 ("Identifying and characterizing extragalactic circum-CBC exoplanets with future gravitational-wave detectors"), exploring how future detectors like Einstein Telescope and DECIGO can detect and characterize extragalactic circumbinary exoplanets via gravitational-wave Doppler modulations.',
+        url: 'https://astrobites.org/2026/07/22/extragalactic-exoplanets-gws/'
+      },
+      {
+        title: "Grab a partner, it's time for tonight's dizzying doppler dance!",
+        outlet: 'Astrobites',
+        date: 'Mar 17, 2023',
+        author: 'by Storm Colloms',
+        summary: 'Feature on "Waltzing Binaries: Probing the Line-of-sight Acceleration of Merging Compact Objects with Gravitational Waves" (ApJ 2023), explaining how Doppler-shifted gravitational waves can reveal merging binaries orbiting supermassive black holes and dense stellar environments.',
+        url: 'https://astrobites.org/2023/03/17/grab-doppler-dance-partner/'
+      }
+    ];
+
+    const NEWS_HINDI = [
+      {
+        title: 'गुरुत्वाकर्षण तरंग स्रोतों के तारकीय वातावरण की रूपरेखा',
+        subtitle: 'Profiling Stellar Environments of Gravitational-Wave Sources',
+        outlet: 'व्योम (VYOM) 2024',
+        date: 'IUCAA राजभाषा प्रकोष्ठ · p. 16',
+        summary: 'Popular science article in Hindi by Avinash Tiwari explaining gravitational waves from compact binary mergers and how line-of-sight motion helps probe the dense stellar environments where black hole and neutron star binaries form and merge.',
+        url: 'http://202.52.53.8/VYOM-2024/18/index.html'
+      }
+    ];
+
+    const TALKS_DATA = {
+      conferences: [
+        { date: 'Sep 2026', event: 'LIGO-Virgo-KAGRA Collaboration Meeting', location: 'IUCAA, Pune', role: 'Participant', title: '' },
+        { date: 'Dec 2025', event: 'GW – Detector Characterization Workshop', location: 'IUCAA, Pune', role: 'Participant', title: '' },
+        { date: 'Jul 2025', event: 'GR24 – Amaldi16', location: 'International Conference', role: 'Talk', title: 'Profiling stellar environments of gravitational wave sources' },
+        { date: 'Aug 2024', event: 'AEI Colloquium', location: 'Max Planck Institute for Gravitational Physics (AEI), Hannover', role: 'Colloquium', title: 'Profiling stellar environments of gravitational wave sources' },
+        { date: 'Aug 2024', event: 'New Ideas on the Origin of Black Hole Mergers', location: 'Niels Bohr Institute (NBI), Copenhagen', role: 'Invited Talk', title: 'Profiling stellar environments of gravitational wave sources' },
+        { date: 'Dec 2023', event: 'ICGC-2023', location: 'International Conference on Gravitation and Cosmology', role: 'Talk', title: 'Probing globular clusters and other astrophysical environments with gravitational waves emitted by accelerated compact binary mergers' },
+        { date: 'Jul 2023', event: 'Amaldi15', location: '15th Edoardo Amaldi Conference', role: 'Talk', title: 'Probing globular clusters and other astrophysical environments with gravitational waves emitted by accelerated compact binary mergers' },
+        { date: 'Apr 2023', event: 'Discussion Meeting on Lunar Gravitational-Wave Detection', location: 'ICTS, Bengaluru', role: 'Participant', title: '' },
+        { date: 'Dec 2022', event: 'IAGRG32', location: '32nd Meeting of IAGRG', role: 'Poster & Flash Talk', title: 'Waltzing binaries: probing line-of-sight acceleration of merging compact objects with gravitational waves' }
+      ],
+      seminars: [
+        { date: 'Aug 29, 2025', event: 'Last Friday Talks at IUCAA', location: 'IUCAA, Pune', role: 'Seminar', title: 'Profiling Dark Matter Spikes with Gravitational Waves from Accelerated Binaries' },
+        { date: 'Sep 27, 2024', event: 'Last Friday Talks at IUCAA', location: 'IUCAA, Pune', role: 'Seminar', title: 'Profiling stellar environments of gravitational wave sources' },
+        { date: 'Jul 28, 2023', event: 'Last Friday Talks at IUCAA', location: 'IUCAA, Pune', role: 'Seminar', title: 'Probing globular clusters and other astrophysical environments with gravitational waves emitted by accelerated compact binary mergers' },
+        { date: 'Mar 31, 2023', event: 'Last Friday Talks at IUCAA', location: 'IUCAA, Pune', role: 'Seminar', title: 'Waltzing binaries: probing line-of-sight acceleration of merging compact objects with gravitational waves' },
+        { date: 'Dec 15, 2022', event: 'Online Seminar at ICTS', location: 'ICTS, Bengaluru', role: 'Seminar', title: 'Waltzing binaries: probing line-of-sight acceleration of merging compact objects with gravitational waves' }
+      ]
+    };
+
+    /* Set `path` (or `imgSrc`) to your image file under /assets/photos/ */
+    const GALLERY_PHOTOS = [
+      {
+        title: 'Chittorgarh Fort',
+        caption: 'Chittorgarh Fort, Rajasthan, India',
+        path: '/assets/photos/photo1.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><defs><radialGradient id="g1" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#222a36"/><stop offset="100%" stop-color="#0d0f12"/></radialGradient></defs><rect width="400" height="250" fill="url(#g1)"/><circle cx="200" cy="115" r="52" fill="none" stroke="#6cb6ff" stroke-opacity="0.28" stroke-width="1"/><circle cx="200" cy="115" r="85" fill="none" stroke="#9aa4b2" stroke-opacity="0.14" stroke-width="1"/><path d="M40 210 Q200 165 360 210" fill="none" stroke="#6cb6ff" stroke-opacity="0.35" stroke-width="1.2"/></svg>`
+      },
+      {
+        title: 'Myndtu River',
+        caption: 'Myndtu River near Phe Phe falls, Amlarem, Meghalaya, India',
+        path: '/assets/photos/photo8.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#11151b"/><path d="M150 155 Q200 100 250 155" fill="none" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="2"/><line x1="200" y1="128" x2="200" y2="95" stroke="#6cb6ff" stroke-opacity="0.6" stroke-width="1.5"/><line x1="200" y1="155" x2="200" y2="215" stroke="#9aa4b2" stroke-opacity="0.3" stroke-width="2"/><circle cx="80" cy="60" r="1.2" fill="#e6edf3" opacity="0.6"/><circle cx="310" cy="50" r="1.5" fill="#6cb6ff" opacity="0.7"/><circle cx="270" cy="80" r="1" fill="#e6edf3" opacity="0.5"/></svg>`
+      },
+      {
+        title: 'Beach',
+        caption: 'Beach in Kochi, Kerala, India',
+        path: '/assets/photos/photo3.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#0d0f12"/><circle cx="200" cy="125" r="35" fill="none" stroke="#6cb6ff" stroke-opacity="0.22" stroke-dasharray="14 8"/><circle cx="200" cy="125" r="68" fill="none" stroke="#e6edf3" stroke-opacity="0.16" stroke-dasharray="24 12"/><circle cx="200" cy="125" r="102" fill="none" stroke="#9aa4b2" stroke-opacity="0.12" stroke-dasharray="30 16"/><path d="M0 215 L95 178 L185 202 L290 168 L400 205 L400 250 L0 250 Z" fill="#161a21"/></svg>`
+      },
+      {
+        title: 'Copenhagen',
+        caption: 'Copenhagen, Hovedstaden, Denmark',
+        path: '/assets/photos/IMG_20240816_174350.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#0f1217"/><path d="M20 125 Q55 110 90 125 T160 125 T220 125 T265 125 T298 125 T320 125 T338 125 L380 125" fill="none" stroke="#6cb6ff" stroke-width="1.8" stroke-opacity="0.75"/><line x1="20" y1="125" x2="380" y2="125" stroke="#2a303a" stroke-width="1"/></svg>`
+      },
+      {
+        title: 'Park',
+        caption: 'Hannover, Niedersachsen, Germany',
+        path: '/assets/photos/IMG_20240819_183637.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><rect width="400" height="250" fill="#101318"/><path d="M135 190 A65 65 0 0 1 265 190 Z" fill="#1a1e24" stroke="#2a303a" stroke-width="1.5"/><line x1="200" y1="125" x2="225" y2="150" stroke="#6cb6ff" stroke-opacity="0.5" stroke-width="1.5"/><rect x="125" y="190" width="150" height="35" fill="#13161b" stroke="#2a303a"/><circle cx="110" cy="55" r="1.2" fill="#e6edf3" opacity="0.6"/><circle cx="295" cy="70" r="1.4" fill="#6cb6ff" opacity="0.6"/></svg>`
+      },
+      {
+        title: 'City View',
+        caption: 'Hannover, Niedersachsen, Germany',
+        path: '/assets/photos/IMG_20240820_172728.jpg',
+        svg: `<svg viewBox="0 0 400 250" class="w-full h-full"><defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#181d24"/><stop offset="100%" stop-color="#0d0f12"/></linearGradient></defs><rect width="400" height="250" fill="url(#g6)"/><ellipse cx="160" cy="120" rx="95" ry="28" fill="#222730" opacity="0.7"/><ellipse cx="245" cy="135" rx="85" ry="24" fill="#1a1e24" opacity="0.85"/><line x1="60" y1="195" x2="340" y2="195" stroke="#2a303a" stroke-width="1"/></svg>`
+      }
+    ];
+
+    /* =====================================================================
+     * 2. RENDER RESEARCH, PUBLICATIONS & GALLERY
+     * ===================================================================== */
+    function renderResearch(filter = 'all') {
+      const grid = document.getElementById('research-grid');
+      const items = filter === 'all' ? RESEARCH_ITEMS : RESEARCH_ITEMS.filter(r => r.category === filter);
+
+      grid.innerHTML = items.map(item => `
+        <article class="flex flex-col justify-between rounded-2xl bg-surface border border-borderSubtle p-6 hover:bg-surfaceHover hover:border-cosmic/40 transition-all">
+          <div>
+            <span class="inline-block text-[11px] font-mono text-cosmic mb-2.5">${item.categoryLabel}</span>
+            <h3 class="text-base font-bold text-inkPrimary leading-snug mb-3">${item.title}</h3>
+            <p class="text-sm text-inkSecondary leading-relaxed mb-5">${item.summary}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-borderSubtle">
+            ${item.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-void border border-borderSubtle text-inkSecondary">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPublications() {
+      const query = document.getElementById('pub-search').value.trim().toLowerCase();
+      const year = document.getElementById('pub-year-filter').value;
+      const list = document.getElementById('publications-list');
+      const empty = document.getElementById('pub-empty');
+      const countEl = document.getElementById('pub-count');
+
+      const filtered = PUBLICATIONS.filter(pub => {
+        const matchesYear = year === 'all' || pub.year === year;
+        const matchesQuery = !query ||
+          pub.title.toLowerCase().includes(query) ||
+          pub.authors.some(a => a.toLowerCase().includes(query)) ||
+          pub.journal.toLowerCase().includes(query) ||
+          pub.arxiv.toLowerCase().includes(query) ||
+          pub.tags.some(t => t.toLowerCase().includes(query));
+        return matchesYear && matchesQuery;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (!filtered.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = filtered.map(pub => {
+        const originalIndex = PUBLICATIONS.indexOf(pub);
+        const formattedAuthors = pub.authors.map(author =>
+          author === 'Avinash Tiwari'
+            ? `<span class="text-inkPrimary font-semibold">${author}</span>`
+            : author
+        ).join(', ');
+
+        return `
+          <article class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 hover:bg-surfaceHover transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-inkPrimary leading-snug">${pub.title}</h3>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-void border border-borderSubtle text-silver shrink-0 w-fit">${pub.year}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-inkSecondary mb-2 leading-relaxed">${formattedAuthors}</p>
+            <p class="text-xs sm:text-sm font-mono text-cosmic mb-3">
+              ${pub.journal} <span class="text-inkMuted mx-1.5">|</span>
+              <a href="https://arxiv.org/abs/${pub.arxiv}" target="_blank" rel="noopener noreferrer" class="hover:underline">arXiv:${pub.arxiv}</a>
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderSubtle">
+              <div class="flex flex-wrap gap-1.5">
+                ${pub.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-void border border-borderSubtle text-inkSecondary">${t}</span>`).join('')}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openAbstractModal(${originalIndex})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-void border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+                  Abstract
+                </button>
+                <button type="button" onclick="copyBibtex(${originalIndex})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-void border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+                  Copy BibTeX
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildGalleryVisual(photo, isLightbox = false) {
+      const src = photo.imgSrc || photo.path;
+      if (!src) return photo.svg || '';
+      const imgClass = isLightbox
+        ? 'w-full h-full object-contain'
+        : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+      return `
+        <div class="relative w-full h-full">
+          <img
+            src="${src}"
+            alt="${photo.title}"
+            loading="lazy"
+            onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) fb.classList.remove('hidden');"
+            class="${imgClass}"
+          />
+          <div class="hidden w-full h-full">${photo.svg || ''}</div>
+        </div>
+      `;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = GALLERY_PHOTOS.map((photo, idx) => `
+        <button
+          type="button"
+          onclick="openLightbox(${idx})"
+          class="group text-left rounded-2xl overflow-hidden bg-surface border border-borderSubtle hover:border-cosmic/50 transition-all focus:outline-none"
+        >
+          <div class="aspect-[16/10] w-full bg-void overflow-hidden">
+            ${buildGalleryVisual(photo, false)}
+          </div>
+          <div class="p-4">
+            <h3 class="text-sm font-bold text-inkPrimary group-hover:text-cosmic transition-colors">${photo.title}</h3>
+            <p class="text-xs text-inkSecondary mt-1 line-clamp-1">${photo.caption}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderNews(langFilter = 'all') {
+      const enBlock = document.getElementById('news-en-block');
+      const hiBlock = document.getElementById('news-hi-block');
+      const enGrid = document.getElementById('news-en-grid');
+      const hiGrid = document.getElementById('news-hi-grid');
+
+      enBlock.classList.toggle('hidden', langFilter === 'hi');
+      hiBlock.classList.toggle('hidden', langFilter === 'en');
+
+      enGrid.innerHTML = NEWS_ENGLISH.map(item => `
+        <article class="group flex flex-col justify-between rounded-2xl bg-surface border border-borderSubtle p-6 hover:-translate-y-0.5 hover:bg-surfaceHover hover:border-cosmic/50 hover:shadow-[0_0_24px_rgba(108,182,255,0.08)] transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-cosmic/10 border border-cosmic/30 text-cosmic">${item.outlet}</span>
+              <span class="text-xs font-mono text-inkMuted">${item.date} &bull; ${item.author}</span>
+            </div>
+            <h4 class="font-display text-base sm:text-lg font-bold text-inkPrimary leading-snug mb-3 group-hover:text-cosmic transition-colors">${item.title}</h4>
+            <p class="text-sm text-inkSecondary leading-relaxed mb-5">${item.summary}</p>
+          </div>
+          <div class="pt-4 border-t border-borderSubtle">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cosmic hover:text-[#8cc8ff] transition-colors">
+              Read Article
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+
+      hiGrid.innerHTML = NEWS_HINDI.map(item => `
+        <article class="group flex flex-col justify-between rounded-2xl bg-surface border border-borderSubtle p-6 hover:-translate-y-0.5 hover:bg-surfaceHover hover:border-cosmic/50 hover:shadow-[0_0_24px_rgba(108,182,255,0.08)] transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-hindi px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cosmic/10 border border-cosmic/30 text-cosmic">${item.outlet}</span>
+              <span class="font-hindi text-xs text-inkMuted">${item.date}</span>
+            </div>
+            <h4 class="font-hindi text-base sm:text-lg font-bold text-inkPrimary leading-snug mb-1 group-hover:text-cosmic transition-colors">${item.title}</h4>
+            <p class="text-xs font-mono text-inkMuted mb-3">${item.subtitle}</p>
+            <p class="text-sm text-inkSecondary leading-relaxed mb-5">${item.summary}</p>
+          </div>
+          <div class="pt-4 border-t border-borderSubtle">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cosmic hover:text-[#8cc8ff] transition-colors">
+              Read Article
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderTalks(tab = 'conferences') {
+      const list = document.getElementById('talks-list');
+      const items = TALKS_DATA[tab] || [];
+      list.innerHTML = items.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 p-3.5 rounded-xl bg-void border border-borderSubtle/80">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-semibold text-inkPrimary">${item.event}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono ${item.role === 'Invited Talk' || item.role === 'Colloquium' ? 'bg-cosmic/15 text-cosmic border border-cosmic/40' : 'bg-surface text-inkSecondary border border-borderSubtle'}">${item.role}</span>
+            </div>
+            <p class="text-xs text-inkMuted">${item.location}</p>
+            ${item.title ? `<p class="text-xs text-inkSecondary italic pt-0.5">&ldquo;${item.title}&rdquo;</p>` : ''}
+          </div>
+          <span class="text-xs font-mono text-silver shrink-0">${item.date}</span>
+        </div>
+      `).join('');
+    }
+
+    /* =====================================================================
+     * 3. INTERACTIVE FILTERS, MODALS, LIGHTBOX & CLIPBOARD
+     * ===================================================================== */
+    document.getElementById('research-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.res-filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.res-filter-btn').forEach(b => {
+        b.className = 'res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors';
+      });
+      btn.className = 'res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors';
+      renderResearch(btn.dataset.filter);
+    });
+
+    document.getElementById('news-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.news-filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.news-filter-btn').forEach(b => {
+        b.className = `news-filter-btn ${b.dataset.lang === 'hi' ? 'font-hindi ' : ''}px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors`;
+      });
+      btn.className = `news-filter-btn ${btn.dataset.lang === 'hi' ? 'font-hindi ' : ''}px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors`;
+      renderNews(btn.dataset.lang);
+    });
+
+    document.getElementById('talks-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.talk-tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.talk-tab-btn').forEach(b => {
+        b.className = 'talk-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void border border-borderSubtle text-inkSecondary hover:text-inkPrimary hover:bg-surfaceHover transition-colors';
+      });
+      btn.className = 'talk-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic transition-colors';
+      renderTalks(btn.dataset.talkTab);
+    });
+
+    document.getElementById('pub-search').addEventListener('input', renderPublications);
+    document.getElementById('pub-year-filter').addEventListener('change', renderPublications);
+
+    // Modal
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+    }
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+    function openAbstractModal(idx) {
+      const pub = PUBLICATIONS[idx];
+      openModal(pub.title, `
+        <p class="text-xs font-mono text-cosmic">${pub.journal} &bull; arXiv:${pub.arxiv}</p>
+        <p>${pub.abstract}</p>
+      `);
+    }
+
+    function openCvModal() {
+      openModal('Curriculum Vitae — Avinash Tiwari', `
+        <div class="p-4 rounded-xl bg-void border border-borderSubtle font-mono text-xs space-y-2 text-inkSecondary">
+          <div><span class="text-inkPrimary">Status:</span> Ph.D. Student (Thesis Submitted), IUCAA, Pune</div>
+          <div><span class="text-inkPrimary">Supervisor:</span> Prof. Shasvath J. Kapadia</div>
+          <div><span class="text-inkPrimary">Education:</span> M.Sc. Physics (IIT Guwahati) &bull; B.Sc. (University of Allahabad)</div>
+          <div><span class="text-inkPrimary">Collaborations:</span> LSC &amp; LISC (LVK) &bull; Bilby_TGR LOSA Lead Developer</div>
+          <div><span class="text-inkPrimary">Honors:</span> CSIR-JRF (AIR 89, 2020) &bull; IITG Merit-cum-Means Scholarship</div>
+          <div><span class="text-inkPrimary">ORCID:</span> 0000-0001-7197-8899</div>
+        </div>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="/assets/CV_Avinash.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic hover:bg-cosmic/25 transition-colors">
+            Open CV PDF &#8599;
+          </a>
+          <a href="/assets/CV_Avinash.pdf" download class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-void border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+            Download PDF
+          </a>
+        </div>
+      `);
+    }
+
+    // Lightbox Controls (Gallery Preview)
+    const lightboxEl = document.getElementById('lightbox');
+    let activeLightboxIdx = 0;
+
+    function updateLightbox() {
+      const photo = GALLERY_PHOTOS[activeLightboxIdx];
+      if (!photo) return;
+      document.getElementById('lightbox-visual').innerHTML = buildGalleryVisual(photo, true);
+      document.getElementById('lightbox-title').textContent = photo.title;
+      document.getElementById('lightbox-caption').textContent = photo.caption;
+      document.getElementById('lightbox-counter').textContent = `${activeLightboxIdx + 1} / ${GALLERY_PHOTOS.length}`;
+    }
+
+    function openLightbox(idx) {
+      activeLightboxIdx = idx;
+      updateLightbox();
+      lightboxEl.classList.remove('hidden');
+      lightboxEl.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.add('hidden');
+      lightboxEl.classList.remove('flex');
+    }
+
+    function stepLightbox(delta) {
+      activeLightboxIdx = (activeLightboxIdx + delta + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+      updateLightbox();
+    }
+
+    lightboxEl.addEventListener('click', (e) => { if (e.target === lightboxEl) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeModal(); closeLightbox(); }
+      if (!lightboxEl.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
+
+    // Toast & Clipboard (using execCommand for iFrame compatibility)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyBibtex(idx) {
+      copyText(PUBLICATIONS[idx].bibtex, 'BibTeX copied to clipboard');
+    }
+
+    // Contact Form Validation & Web3Forms Submission
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const errorEl = document.getElementById('form-error');
+      const submitBtn = document.getElementById('contact-submit-btn');
+      const submitText = document.getElementById('contact-submit-text');
+
+      if (!name || !email || !subject || !message) {
+        errorEl.textContent = 'Please complete all fields.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitText.textContent = 'Sending...';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          form.reset();
+          showToast('Message sent! Thank you for reaching out.');
+        } else {
+          errorEl.textContent = result.message || 'Could not send message. Please try again.';
+          errorEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorEl.textContent = 'Network error. Please try again or email directly.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Send Message';
+      }
+    });
+
+    /* =====================================================================
+     * 4. MOBILE MENU & SCROLL-SPY ACTIVE NAV
+     * ===================================================================== */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('[data-nav-link]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            const isActive = link.getAttribute('data-nav-link') === id;
+            link.classList.toggle('text-cosmic', isActive);
+            link.classList.toggle('bg-surface', isActive);
+            link.classList.toggle('text-inkSecondary', !isActive);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+
+    /* =====================================================================
+     * 5. SUBTLE GRAVITATIONAL-WAVE RIPPLE & STARFIELD CANVAS (HERO)
+     * ===================================================================== */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('gw-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, stars = [], time = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+        stars = Array.from({ length: 48 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.1 + 0.3,
+          a: Math.random() * 0.35 + 0.08
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Faint static/twinkling stars
+        for (const s of stars) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(203, 213, 225, ${s.a})`;
+          ctx.fill();
+        }
+
+        // Subtle expanding gravitational-wave ripples on the right side
+        const cx = width * 0.78;
+        const cy = height * 0.5;
+        const maxR = Math.max(width, height) * 0.65;
+        for (let i = 0; i < 5; i++) {
+          const r = ((time * 18 + i * (maxR / 5)) % maxR);
+          const alpha = (1 - r / maxR) * 0.14;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r, r * 0.68, -0.25, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(108, 182, 255, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        time += 0.016;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    /* =====================================================================
+     * 6. INITIALIZE ON LOAD
+     * ===================================================================== */
+    window.onload = function () {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderResearch();
+      renderPublications();
+      renderNews();
+      renderTalks();
+      renderGallery();
+      initHeroCanvas();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research | Avinash Tiwari</title>
+  <meta name="description" content="Detailed research overview of Avinash Tiwari — Waltzing Binaries, Eccentricity Evolution Consistency Test (EECT), and GW–21-cm Cosmology." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- MathJax 3 for LaTeX Equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Tailwind Configuration (Matches index.html & photos.html Design Tokens) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            void: '#0d0f12',
+            slateDark: '#13161b',
+            surface: '#1a1e24',
+            surfaceHover: '#222730',
+            borderSubtle: '#2a303a',
+            footerBg: '#090b0e',
+            inkPrimary: '#e6edf3',
+            inkSecondary: '#9aa4b2',
+            inkMuted: '#6e7681',
+            cosmic: '#6cb6ff',
+            silver: '#cbd5e1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS Variables & Subtle Utilities -->
+  <style>
+    :root {
+      --bg-primary: #0d0f12;
+      --bg-secondary: #13161b;
+      --bg-surface: #1a1e24;
+      --bg-surface-hover: #222730;
+      --bg-footer: #090b0e;
+      --border-subtle: #2a303a;
+      --border-nav: #252a33;
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa4b2;
+      --text-muted: #6e7681;
+      --accent-cosmic: #6cb6ff;
+      --accent-silver: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .glass-nav {
+      background-color: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-nav);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a303a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4351;
+    }
+
+    /* Fix Tailwind Preflight's `svg { display: block }` forcing inline MathJax equations onto new lines */
+    mjx-container svg {
+      display: inline;
+    }
+  </style>
+</head>
+
+<body class="bg-void text-inkPrimary font-sans antialiased selection:bg-cosmic/20 selection:text-cosmic overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (Matches index.html & photos.html)       -->
+  <!-- ===================================================================== -->
+  <header id="top-nav" class="sticky top-0 z-40 w-full glass-nav transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand / Logo -->
+        <a href="index.html#home" class="flex items-center gap-3 group focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface border border-borderSubtle text-silver font-mono text-xs font-semibold tracking-wider group-hover:border-cosmic/60 group-hover:text-cosmic transition-colors">
+            AT
+          </span>
+          <div class="flex flex-col">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-inkPrimary leading-none">
+              Avinash Tiwari
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="index.html#home" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+          <a href="index.html#about" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+          <a href="research.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-medium text-cosmic bg-surface transition-colors">Research</a>
+          <a href="index.html#publications" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+          <a href="index.html#news" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+          <a href="photos.html" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Gallery</a>
+          <a href="index.html#cv" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+          <a href="index.html#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Back to Home & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="index.html"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderSubtle bg-surface/80 text-silver hover:border-cosmic/60 hover:text-cosmic hover:bg-surfaceHover transition-all active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Home
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-borderSubtle bg-surface text-inkPrimary hover:bg-surfaceHover transition-colors"
+          >
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-borderSubtle bg-slateDark px-4 pt-3 pb-5 shadow-2xl">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+        <a href="index.html#home" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Home</a>
+        <a href="index.html#about" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">About</a>
+        <a href="research.html" aria-current="page" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-cosmic bg-surface transition-colors">Research</a>
+        <a href="index.html#publications" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Publications</a>
+        <a href="index.html#news" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">News / Press</a>
+        <a href="photos.html" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Gallery</a>
+        <a href="index.html#cv" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">CV</a>
+        <a href="index.html#contact" class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-inkSecondary hover:text-inkPrimary hover:bg-surface transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. RESEARCH HERO & OVERVIEW                                           -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+    <section class="bg-void py-14 sm:py-20 border-b border-borderSubtle/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="space-y-3">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">Research Overview</span>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-inkPrimary">
+            Gravitational-Wave Astrophysics
+          </h1>
+        </div>
+
+        <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+          Gravitational waves (GWs) are propagating perturbations in the spacetime metric driven by the rapid time evolution of an asymmetric mass distribution. Among the various sources of GWs, compact binary coalescences (CBCs) are of primary observational importance. In fact, all GW events detected by the LIGO-Virgo-KAGRA (LVK) network of detectors so far have originated from these merging pairs. My research focuses on the GWs emanating from CBCs. I mainly construct waveforms for waltzing binaries by studying their center-of-mass kinematics and the resulting waveform distortions to determine their formation channels and profile the environments that nurture them.
+        </p>
+
+        <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 space-y-3">
+          <p class="text-sm font-semibold text-inkPrimary">Broadly, my work revolves around three main directions:</p>
+          <ul class="space-y-2 text-sm text-inkSecondary">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+              <a href="#waltzing-binaries" class="hover:text-cosmic transition-colors">Probing the merger environments on a single-event basis.</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+              <a href="#eect" class="hover:text-cosmic transition-colors">Developing waveform-model-independent tests to characterize the GW signals.</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-cosmic shrink-0"></span>
+              <a href="#gw-21cm" class="hover:text-cosmic transition-colors">Probing the early Universe using GW astronomy and 21-cm cosmology.</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick-Jump Pills -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="#waltzing-binaries" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">01. Waltzing Binaries &amp; LOSA</a>
+          <a href="#eect" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">02. Eccentricity Evolution (EECT)</a>
+          <a href="#gw-21cm" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">03. GW &amp; 21-cm Cosmology</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. DETAILED RESEARCH DIRECTIONS                                     -->
+    <!-- =================================================================== -->
+    <section class="bg-slateDark py-14 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- DIRECTION 1: WALTZING BINARIES -->
+        <article id="waltzing-binaries" class="scroll-mt-24 rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-5">
+          <div class="space-y-1.5 border-b border-borderSubtle pb-4">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">Direction 01</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300 leading-snug">
+              Waltzing Binaries and Reconstructing the Potential Profile of Their Environment
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            The astrophysical processes that govern CBCs are at best partially understood, if at all. Several models have been proposed to explain their origin, but ascertaining the provenance and evolution mechanism of a given CBC is very challenging because these cannot generally be localized to their positions in the sky and, most of the time, lack additional electromagnetic signatures. While information about putative formation channels on a population level can still be speculated based on the intrinsic properties of the objects, such as mass ratios, eccentricities, and spins, one cannot, in general, pinpoint a formation channel on a single-event basis. A direct, event-by-event probe of the merger environment using GWs alone is therefore of great importance.
+          </p>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            Unlike a constant redshift (e.g., cosmological redshift), which is degenerate with the masses of CBCs, a time-varying Doppler shift of a CBC&rsquo;s centre-of-mass (CoM), such as one produced by a constant line-of-sight acceleration (LOSA), will modulate the GW signal it emits with respect to the one produced by an isolated CBC. In fact, any higher-order derivative of the line-of-sight velocity (LOSV) will do so. Specifically, the $n^{\mathrm{th}}$-order derivative of the LOSV leads to modulations in GW signals at $-4n$ post-Newtonian (PN) order; e.g., LOSA modulates the GW signal at $-4$ PN order. Since the environments hosting these binaries have characteristic properties such as mass and potential profiles that govern the kinematics of the CoM of these binaries, they imprint themselves on the emitted GWs (see Figure below). Therefore, by studying the kinematics of the CBC&rsquo;s CoM, one can profile the environment and determine its formation channel at the level of an individual binary. This technique reveals the CBC formation channel as a byproduct and can also be used to profile dark matter (DM) spikes and probe the nature of DM. See the relevant papers in <a href="https://avinash-tiwari-at.github.io/assets/Pub_list.pdf" target="_blank" rel="noopener noreferrer" class="text-cosmic hover:underline">Publications</a> (or browse the <a href="index.html#publications" class="text-cosmic hover:underline">Publications section</a>).
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-3">
+            <img
+              src="/assets/Research/Profiling_Depict.jpg"
+              alt="Cartoon comparing waveforms from an isolated binary and an accelerated binary near an SMBH"
+              loading="lazy"
+              class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+            />
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              A cartoon comparing the waveforms of GWs emitted from a binary in the absence of external gravitational fields (orange) and a binary under the influence of an external gravitational field (blue) sourced by a supermassive black hole (SMBH) and surrounding mass distribution.
+            </figcaption>
+          </figure>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            In the context of a circular or eccentric outer orbit of the CBC&rsquo;s CoM, in the above scenario, we approximate the LOSV by its Taylor expansion in the limit where the observation duration is much shorter than the outer orbital period. However, this is not always satisfied. When the observation duration is comparable to or greater than the outer orbital period, a periodic non-relativistic LOSV in these orbits leads to modulations at $4$PN order. In such scenarios, the modulated and unmodulated waveforms go in and out of phase repeatedly. The GIF below shows the evolution of the modulated and unmodulated GW strains for a fiducial $10\text{--}10\, M_{\odot}$ BBH perturbed by an $8\, M_{\odot}$ BH at a distance of $53158.5\,\mathrm{km}$ in a circular orbit.
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-3">
+            <img
+              src="/assets/Research/gw_insp_BH_as_third_dop_compressed.gif"
+              alt="Three-body BBH-BH system and Doppler-modulated gravitational waveforms"
+              loading="lazy"
+              class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+            />
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              A GIF depicting a three-body system consisting of a BBH and a BH orbiting their barycentre (top panel) and corresponding waveforms for the isolated BBH and BBH-BH scenario, accounting for the Doppler shift due to a time-varying line-of-sight velocity.
+            </figcaption>
+          </figure>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            These modulations become particularly important for such three-body systems and CBCs in close outer orbits around SMBHs. In addition, these modulations can also be used to detect and characterize the circum-CBC exoplanets.
+          </p>
+        </article>
+
+        <!-- DIRECTION 2: EECT -->
+        <article id="eect" class="scroll-mt-24 rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-5">
+          <div class="space-y-1.5 border-b border-borderSubtle pb-4">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">Direction 02</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300 leading-snug">
+              Eccentricity Evolution Consistency Test (EECT)
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            Eccentric CBC detections are valuable as they can provide insights into the environments that nurture CBCs. However, a number of physical and <em>beyond-GR</em> effects could imitate, or be mimicked by, eccentric CBCs. The standard approach to ascertain that a detected CBC is eccentric is to employ Bayesian model selection, where the eccentric CBC hypothesis is compared against other hypotheses. Such an approach is not only computationally intensive and time-consuming, but could also be misleading if none of the models under consideration represents the true model. Alternatively, one can use a simple but powerful method, the <strong class="text-inkPrimary">eccentricity evolution consistency test (EECT)</strong>, to directly confirm or reject the eccentric hypothesis without needing to compare it against a plethora of other possible hypotheses. The key idea is that while spurious nonzero values of eccentricity at some reference frequency could be acquired when a non-eccentric CBC with additional effects is recovered with an eccentric CBC waveform model, the evolution of eccentricity with frequency will in general not be mimicked. The method compares the eccentricity recovered at a low reference frequency (e.g., $10\,\mathrm{Hz}$), evolved to higher frequencies assuming GR, with eccentricities recovered at those same higher frequencies. A discrepancy between the two eccentricities at any reference frequency would violate the EECT and indicate the presence of a mimicker. The figure below shows an example of a truly eccentric signal (<strong class="text-inkPrimary">left panel</strong>) and a mimicker (<strong class="text-inkPrimary">right panel</strong>), demonstrating that this test can distinguish between the two. Specifically, if the eccentricity deviation $\delta_e$ is consistent with zero within the 68% credible interval at all reference frequencies, the signal is truly eccentric; otherwise, it is a mimicker.
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-3">
+            <img
+              src="/assets/Research/EECT_Example.jpg"
+              alt="EECT example comparing a truly eccentric signal and a LOSA mimicker"
+              loading="lazy"
+              class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+            />
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              <strong class="text-inkPrimary">LEFT PANEL</strong>: top panel shows violins representing eccentricity deviation $\delta_e$ plotted as a function of GW frequency for a null test wherein we inject an eccentric GW signal using the TaylorF2Ecc waveform model in zero noise and recover the binary parameters of the GW signal using the same waveform model, while the bottom panel shows the individual GR-predicted (left-half) and observed (right-half) eccentricity half-violins plotted as a function of GW frequency. <strong class="text-inkPrimary">RIGHT PANEL</strong>: violins representing $\delta_e$ plotted against GW frequency for the case of non-spinning quasi-circular zero-noise injection corrected for the LOSA effect, with $\mathrm{LOSA} = - 2.25 \times 10^{-4}\, \mathrm{s}^{-1}$.
+            </figcaption>
+          </figure>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            The Figure below shows the application of EECT to GW200105, a CBC event consisting of a neutron star and a BH, observed in LVK&rsquo;s third observing run. Notice that it satisfies EECT within 68% confidence and therefore lends complementary support in favor of the eccentricity hypothesis, while also providing a novel test of the consistency of $e(f)$ with GR.
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-3">
+            <img
+              src="/assets/Research/EECT_GW200105.jpg"
+              alt="Application of EECT to GW200105"
+              loading="lazy"
+              class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+            />
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              <strong class="text-inkPrimary">LEFT PANEL</strong>: violins of the eccentricity deviation $\delta_e$ at different reference frequencies. The horizontal line at $\delta_e = 0$ represents zero deviation from GR. <strong class="text-inkPrimary">RIGHT PANEL</strong>: individual $e_{\mathrm{obs}}$ (right side) and $e_{\mathrm{GR}}$ (left side) posteriors at different reference frequencies for the same. In both panels, the dashed and the dotted lines represent the 90% and 68% credible intervals, respectively.
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- DIRECTION 3: GW + 21-CM COSMOLOGY -->
+        <article id="gw-21cm" class="scroll-mt-24 rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-5">
+          <div class="space-y-1.5 border-b border-borderSubtle pb-4">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-cosmic">Direction 03</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300 leading-snug">
+              Gravitational Wave Informed Inference of 21-cm Global Signal Parameters
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            Understanding how and when the first stars and galaxies formed remains one of the central challenges in modern cosmology. These structures emerged during the transition from the Dark Ages to the Cosmic Dawn, a period that remains observationally unconstrained despite strong theoretical progress. During this epoch, neutral hydrogen absorbed a fraction of cosmic microwave background photons through its 21-cm hyperfine transition, producing a 21-cm absorption signal whose evolution encodes the early Universe&rsquo;s thermal and ionization history. However, extracting the underlying astrophysical parameters from this signal is limited by severe parameter degeneracies, which cannot be resolved without independent observational probes. The next-generation GW detectors, such as Cosmic Explorer (CE), will observe BBH mergers up to very large redshifts and hence will detect a fraction of them formed within the redshift range $z \sim 13\text{--}25$. The merger rate of these BBHs will depend on the star formation rate density (SFRD) at these redshifts, together with the BBH formation efficiency and a time delay distribution. Therefore, the merger rate of these BBHs can serve as a tracer of the SFRD in the redshift range $z \sim 13\text{--}25$ and hence can improve the inference of parameters generating the 21-cm cosmic hydrogen signal, and help break degeneracies between them.
+          </p>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            The Figure below shows the modeled 21-cm global signal for the fiducial SFRD: $\Psi = \Psi_0 e^{-\beta (z - z_0)}$.
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-3">
+            <img
+              src="/assets/Research/21_cm_global_signal.jpg"
+              alt="Modeled 21-cm global signal for a fiducial star formation rate density"
+              loading="lazy"
+              class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+            />
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              The 21-cm global signal for a fiducial SFRD of the form $\Psi = \Psi_0 e^{-\beta (z - z_0)}$. The redshift range is taken to be $z \sim 13\text{--}25$. Other parameters are set to $\Psi_0 = 0.0066\, M_{\odot}\, \mathrm{Mpc}^{-3}\, \mathrm{yr}^{-1}$, $\beta = 4/5$, $z_0 = 17$, $f_{\alpha} = 6 \times 10^{37}$, $f_{Xh} = 3 \times 10^{-2}$. Gaussian instrumental noise with standard deviation $\Delta T_b = 10\, \mathrm{mK}$ has been added to the signal.
+            </figcaption>
+          </figure>
+
+          <p class="text-sm sm:text-base text-inkSecondary leading-relaxed">
+            The Figure below shows the $1\mathrm{D}$-posteriors of the 21-cm global signal parameters inferred without and with GW observations. The top panel shows that none of the parameters except $\beta$ are measured, even at a 90% credible level, while the bottom panel shows that when we use the GW posteriors on $\Psi_0$ and $\beta$ as priors while inferring the other 21-cm global signal parameters, the inference on these parameters improves significantly.
+          </p>
+
+          <figure class="my-6 rounded-2xl bg-void border border-borderSubtle p-4 sm:p-5 text-center space-y-4">
+            <div class="space-y-3">
+              <img
+                src="/assets/Research/21_cm_post_noGW.jpg"
+                alt="1D posteriors of 21-cm global signal parameters without GW observations"
+                loading="lazy"
+                class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+              />
+              <img
+                src="/assets/Research/21_cm_post_GW.jpg"
+                alt="1D posteriors of 21-cm global signal parameters informed by GW observations"
+                loading="lazy"
+                class="mx-auto max-w-full rounded-xl cursor-zoom-in research-fig"
+              />
+            </div>
+            <figcaption class="text-xs sm:text-sm text-inkSecondary leading-relaxed text-left sm:text-center px-1">
+              <strong class="text-inkPrimary">TOP PANEL</strong>: The $1\mathrm{D}$-posteriors of the 21-cm global signal parameters using only the data from the 21-cm observation, with no complementary GW information. <strong class="text-inkPrimary">BOTTOM PANEL</strong>: The inferred posteriors of 21-cm global signal parameters obtained using both the 21-cm signal observation and the GW hierarchical inference results. Blue histograms correspond to inference involving 100 GW events, while the brown histograms correspond to 1000 GW events. The black dashed lines represent the true values, while the light blue and brown shaded regions represent the 90% credible intervals.
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- Bottom CTA Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <a href="index.html#research" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-surface border border-borderSubtle text-silver hover:border-cosmic/60 hover:text-cosmic transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Portfolio
+          </a>
+          <a href="index.html#publications" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-cosmic/15 border border-cosmic/50 text-cosmic hover:bg-cosmic/25 transition-colors">
+            Explore Publications
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SECONDARY FOOTER NAVIGATION BAR (#090b0e)                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-footerBg border-t border-[#20252d]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <a href="index.html#home" class="text-sm font-bold text-inkPrimary">Avinash Tiwari</a>
+          <p class="text-xs text-inkMuted mt-1 font-mono">
+            &copy; <span id="current-year"></span> &bull; IUCAA, Pune &bull; Research Overview
+          </p>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-inkSecondary">
+          <a href="index.html#home" class="hover:text-cosmic transition-colors">Home</a>
+          <a href="index.html#about" class="hover:text-cosmic transition-colors">About</a>
+          <a href="research.html" class="text-cosmic">Research</a>
+          <a href="index.html#publications" class="hover:text-cosmic transition-colors">Publications</a>
+          <a href="index.html#news" class="hover:text-cosmic transition-colors">News / Press</a>
+          <a href="photos.html" class="hover:text-cosmic transition-colors">Gallery</a>
+          <a href="index.html#cv" class="hover:text-cosmic transition-colors">CV</a>
+          <a href="index.html#contact" class="hover:text-cosmic transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CLICK-TO-ZOOM FIGURE LIGHTBOX                                      -->
+  <!-- ===================================================================== -->
+  <div id="fig-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <button type="button" onclick="closeFigLightbox()" aria-label="Close figure preview" class="absolute top-5 right-5 p-2.5 rounded-xl bg-surface/80 border border-borderSubtle text-inkPrimary hover:border-cosmic/60 hover:text-cosmic transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="fig-lightbox-img" src="" alt="Expanded figure" class="max-w-full max-h-[88vh] rounded-xl border border-borderSubtle shadow-2xl object-contain" />
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PAGE JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Click-to-Zoom for Research Figures
+    const figLightbox = document.getElementById('fig-lightbox');
+    const figLightboxImg = document.getElementById('fig-lightbox-img');
+
+    function closeFigLightbox() {
+      figLightbox.classList.add('hidden');
+      figLightbox.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.research-fig').forEach((img) => {
+      img.addEventListener('click', () => {
+        figLightboxImg.src = img.src;
+        figLightboxImg.alt = img.alt;
+        figLightbox.classList.remove('hidden');
+        figLightbox.classList.add('flex');
+      });
+    });
+
+    figLightbox.addEventListener('click', (e) => {
+      if (e.target === figLightbox) closeFigLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFigLightbox();
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
